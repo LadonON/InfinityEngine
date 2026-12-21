@@ -1,0 +1,1 @@
+{"textures":{"0":"bettermodel:item/vaelen_vfx_swing_twin_vaelen_vfx_swing","particle":"bettermodel:item/vaelen_vfx_swing_twin_vaelen_vfx_swing"},"elements":[{"from":[-8.0,2.5974026,8.0],"to":[24.0,13.402597,8.0],"faces":{"north":{"uv":[10.9375,1.0,13.34375,1.8125],"tintindex":0,"texture":"#0"},"south":{"uv":[13.34375,1.0,10.9375,1.8125],"tintindex":0,"texture":"#0"}}}]}

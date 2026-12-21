@@ -1,0 +1,55 @@
+{
+  "source": "assets/mobs/vaelen",
+  "budget": 60,
+  "budget_limit": 90,
+  "tolerance": {
+    "position": 0.001,
+    "rotation": 0.001,
+    "scale": 0.0001
+  },
+  "textures": {
+    "rename_emissive": true,
+    "faint_pixels": "opaque"
+  },
+  "models": {
+    "vaelen_phase1": {
+      "budget": 49
+    },
+    "vaelen_phase2": {
+      "budget": 49
+    },
+    "vaelen_vfx_dash": {
+      "budget": 9,
+      "drop_hidden": true
+    },
+    "vaelen_vfx_impact": {
+      "drop_hidden": true,
+      "split": {
+        "vaelen_vfx_slam": "ground_slam",
+        "vaelen_vfx_shockwave": "bell_shockwave",
+        "vaelen_vfx_hit": "weapon_hit"
+      },
+      "budgets": {
+        "vaelen_vfx_slam": 96,
+        "vaelen_vfx_shockwave": 116
+      },
+      "budget_reason": "raised 2026-12-15: client frame rate held with all effects and the boss on screen; recheck in the milestone 6 load test"
+    },
+    "vaelen_vfx_transition": {
+      "drop_hidden": true,
+      "budget": 195,
+      "budget_reason": "raised 2026-12-15: client frame rate held with all effects and the boss on screen; recheck in the milestone 6 load test"
+    },
+    "vaelen_vfx_swing": {
+      "drop_hidden": true,
+      "split": {
+        "vaelen_vfx_swing_sweep": "swing_sweep",
+        "vaelen_vfx_swing_toll": "swing_toll",
+        "vaelen_vfx_swing_twin": "swing_twin"
+      },
+      "flip_books": "resample",
+      "flip_books_reason": "authored at 50 fps; keep the streaks in step with the staff rather than slow them to one frame a tick"
+    }
+  },
+  "simplify": {}
+}

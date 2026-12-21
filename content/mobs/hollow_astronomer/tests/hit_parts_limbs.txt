@@ -1,0 +1,24 @@
+== box_check (boxes on the limbs themselves), call_vexes held at 1.5 s, new jar
+torso                          its box, at 1.18                   180.22 -> 179.36
+head                           another part in front, at 0.78     179.36 -> 178.5
+upper_right                    its box, at 1.57                   178.5 -> 177.64
+fore_right                     another part in front, at 1.63     177.64 -> 176.78
+drape_right                    another part in front, at 1.55     176.78 -> 175.92
+hand_right                     another part in front, at 1.56     175.92 -> 175.06
+upper_left                     another part in front, at 0.82     175.06 -> 174.2
+fore_left                      another part in front, at 0.85     174.2 -> 173.34
+drape_left                     another part in front, at 0.78     173.34 -> 172.48
+hand_left                      another part in front, at 1.66     172.48 -> 171.62
+fingers_left                   its box, at 1.74                   171.62 -> 170.76
+robe_three                     its box, at 1.83                   170.76 -> 169.9
+staff_low                      another part in front, at 1.70     169.9 -> 169.04
+staff_top                      its box, at 1.87                   169.04 -> 168.18
+ring_right                     its box, at 1.70                   168.18 -> 167.32
+ring_left                      its box, at 1.64                   167.32 -> 166.46
+box_head                       another part in front, at 0.78     166.46 -> 165.6
+box_fore_right                 its box, at 1.64                   165.6 -> 164.74
+box_hand_right                 another part in front, at 1.56     164.74 -> 163.88
+box_hand_left                  another part in front, at 1.66     163.88 -> 163.02
+box_ring_right                 another part in front, at 1.68     163.02 -> 162.16
+box_staff_a                    its box, at 1.84                   162.16 -> 161.3
+box_staff_e                    another part in front, at 1.71     161.3 -> 160.44

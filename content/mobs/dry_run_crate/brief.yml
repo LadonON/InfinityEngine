@@ -1,0 +1,10 @@
+# Brief for the orchestrator dry run of 2026-12-19. Not a real request: delete this folder any time.
+task: dry_run_crate
+kind: prop
+look: a wooden supply crate, plain planks with darker edges, no glow
+size_blocks: {width: 1, height: 1}
+animations:
+  idle: a slow lid rattle, 2 seconds, looping
+attacks: none
+arena: none
+players: 1

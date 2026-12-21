@@ -1,0 +1,12 @@
+{
+  "source": "content/mobs/proof_rig/art/blockbench",
+  "budget": 30,
+  "budget_limit": 60,
+  "textures": { "rename_emissive": true, "faint_pixels": "opaque" },
+  "models": {
+    "proof_rig": {
+      "hitboxes": ["seg_1", "seg_2", "seg_3", "seg_4", "seg_5", "leg_front", "leg_back", "head", "horn"],
+      "keep": ["flame"]
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "source": "assets/mobs/blightbone_hound",
+  "budget": 60,
+  "budget_limit": 90,
+  "tolerance": {
+    "position": 0.001,
+    "rotation": 0.001,
+    "scale": 0.0001
+  },
+  "textures": {
+    "rename_emissive": true,
+    "faint_pixels": "opaque"
+  },
+  "models": {
+    "blightbone_hound": {
+      "budget": 60
+    }
+  },
+  "simplify": {}
+}

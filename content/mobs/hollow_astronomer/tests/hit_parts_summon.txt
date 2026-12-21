@@ -1,0 +1,24 @@
+== call_vexes held at 1.8 s
+torso                          its box, at 1.19                   136.61 -> 135.75
+robe_three                     another part in front, at 1.40     135.75 -> 134.89
+panel_front                    its box, at 1.71                   134.89 -> 134.03
+panel_back                     its box, at 1.66                   134.03 -> 133.17
+panel_right                    its box, at 1.73                   133.17 -> 132.31
+panel_left                     its box, at 1.73                   132.31 -> 131.45
+box_head                       another part in front, at 0.79     131.45 -> 130.59
+box_upper_right                its box, at 1.57                   130.59 -> 129.73
+box_fore_right                 its box, at 1.64                   129.73 -> 128.87
+box_drape_right                another part in front, at 1.54     128.87 -> 128.01
+box_hand_right                 another part in front, at 1.72     128.01 -> 128.01
+box_upper_left                 another part in front, at 0.79     128.01 -> 126.7
+box_fore_left                  another part in front, at 0.82     126.7 -> 125.84
+box_drape_left                 another part in front, at 0.73     125.84 -> 124.98
+box_hand_left                  another part in front, at 1.66     124.98 -> 124.12
+box_fingers_left               its box, at 1.73                   124.12 -> 123.26
+box_ring_right                 its box, at 1.69                   123.26 -> 123.26
+box_ring_left                  its box, at 1.63                   123.26 -> 123.26
+box_staff_a                    its box, at 1.85                   123.26 -> 123.26
+box_staff_b                    another part in front, at 1.74     123.26 -> 122.4
+box_staff_c                    its box, at 1.84                   122.4 -> 122.4
+box_staff_d                    its box, at 1.84                   122.4 -> 122.4
+box_staff_e                    its box, at 1.84                   122.4 -> 122.4

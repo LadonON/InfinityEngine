@@ -1,0 +1,44 @@
+id: workflow_probe
+base: HUSK
+model: vaelen_phase1
+stats: { health: 600, armor: 0, knockback-resistance: 1 }
+hitbox: { width: 2, height: 6 }
+walk-speed: 1.375
+animations: { idle: loop, walk: loop }
+effects: {}
+projectiles:
+  arc: { path: arc, speed: 16, range: 30, radius: 0.25, damage: 3, particles: { particle: end_rod, count: 1 } }
+  bounce: { speed: 18, range: 30, radius: 0.25, damage: 3, on-block: bounce, bounces: 1, particles: { particle: end_rod, count: 1 } }
+  home: { path: homing, turn: 240, speed: 8, range: 26, radius: 0.25, damage: 3, particles: { particle: end_rod, count: 1 } }
+  burst: { speed: 12, range: 12, radius: 0.25, damage: 3, on-block: burst, burst: { radius: 3, damage: 4 }, particles: { particle: end_rod, count: 1 } }
+attacks:
+  paths:
+    animation: lunge_thrust
+    timeline:
+      - { at: 0.1, projectile: arc, aim: forward, offset: [0, 0, 4] }
+      - { at: 0.1, projectile: bounce, aim: forward, offset: [0, 0, 2] }
+  caps:
+    animation: lunge_thrust
+    timeline:
+      - { at: 0.1, projectile: bounce, aim: forward, offset: [0, 0, 2], count: 12, spread: 80 }
+      - { at: 0.15, projectile: bounce, aim: forward, offset: [0, 0, 2] }
+  follow:
+    animation: lunge_thrust
+    timeline:
+      - { at: 0.1, projectile: home, offset: [0, 0, 1] }
+  blast:
+    animation: lunge_thrust
+    timeline:
+      - { at: 0.1, projectile: burst, aim: forward, offset: [0, 0, 1] }
+  particles:
+    animation: lunge_thrust
+    timeline:
+      - { at: 0.2, particle: end_rod, count: 50, spread: 0.5 }
+      - { at: 0.2, particle: end_rod, count: 50, spread: 0.5 }
+      - { at: 0.2, particle: end_rod, count: 50, spread: 0.5 }
+      - { at: 0.2, particle: end_rod, count: 50, spread: 0.5 }
+      - { at: 0.2, particle: end_rod, count: 50, spread: 0.5 }
+      - { at: 0.2, particle: end_rod, count: 50, spread: 0.5 }
+      - { at: 0.2, particle: end_rod, count: 50, spread: 0.5 }
+      - { at: 0.2, particle: end_rod, count: 50, spread: 0.5 }
+      - { at: 0.2, particle: end_rod, count: 50, spread: 0.5 }

@@ -1,0 +1,97 @@
+schema-version: 1
+# Cinderwake, the Kiln Drake: Stage 9 draft configuration from brief.yml.
+# NOT deployed or tested yet. Combat numbers come from the user's brief; implementation choices
+# are recorded in decisions.md and must be tuned after measured fights.
+id: cinderwake
+base: RAVAGER                  # assistant choice: heavy quadruped proportions
+model: cinderwake_phase1
+sight-trace: false
+
+display-name: "Cinderwake, the Kiln Drake"
+bar: { range: 48, colours: { 1: "#b03a2e", 2: "#d35400" } }   # assistant choice; pending review
+
+stats: { health: 400, armor: 0, knockback-resistance: 1.0 }
+hitbox: { width: 2.5, height: 4.0 }   # assistant placeholder; model spans about 5.3 x 3.9 x 9.4 blocks with folded wings
+walk-speed: 0.67              # from `infinity mobtool stride` on the draft walk (median of four feet)
+
+hidden: [breath_glow]          # shown during cinder_breath
+
+ai:
+  aggro-range: 32
+  leash-range: 64
+  turn-speed: 120
+  recover: 0.8
+  death-animation: death
+  corpse: 3
+
+animations:
+  idle: loop
+  walk: loop
+  bite: once
+  tail_sweep: once
+  cinder_breath: once
+  phase_roar: once
+  death: hold
+
+# PLACEHOLDER vanilla sounds until the user supplies audio. Footstep times come from mobtool stride.
+sounds:
+  walk:
+    - { at: 0.23, sound: entity.ravager.step, volume: 0.9, pitch: 0.7, bone: hind_lower_L }   # PLACEHOLDER
+    - { at: 0.37, sound: entity.ravager.step, volume: 0.9, pitch: 0.7, bone: front_lower_L }  # PLACEHOLDER
+    - { at: 0.73, sound: entity.ravager.step, volume: 0.9, pitch: 0.7, bone: hind_lower_R }   # PLACEHOLDER
+    - { at: 0.87, sound: entity.ravager.step, volume: 0.9, pitch: 0.7, bone: front_lower_R }  # PLACEHOLDER
+  phase_roar:
+    - { at: 0.65, sound: entity.ravager.roar, volume: 3, pitch: 0.55, bone: head }   # PLACEHOLDER
+  death:
+    - { at: 0.0, sound: entity.ravager.death, volume: 2, pitch: 0.5, bone: head }    # PLACEHOLDER
+
+attacks:
+  bite:
+    animation: bite             # 1.6 s; head pulled back until 0.62 s, snaps by 0.74 s
+    range: [0, 3.5]             # brief: 3.5-block frontal reach
+    cooldown: 3
+    phases: [1, 2]
+    timeline:
+      - { at: 0.68, sound: entity.ravager.attack, volume: 1.2, pitch: 0.8, bone: head }   # PLACEHOLDER
+      - at: [0.70, 0.84]        # first draft hit window from the snap timing
+        damage: 8
+        shape: arc
+        radius: 3.5
+        angle: 90
+        height: 4
+  tail_sweep:
+    animation: tail_sweep       # 2.4 s; wind-up to 0.9 s, swing around 1.02-1.18 s
+    range: [0, 5]               # brief: 5-block sweep radius
+    cooldown: 6
+    phases: [1, 2]
+    timeline:
+      - { at: 0.95, sound: entity.ravager.attack, volume: 1.6, pitch: 0.6, bone: tail2 }   # PLACEHOLDER
+      - at: [1.00, 1.18]        # first draft hit window; 240-degree arc pending tuning
+        damage: 10
+        shape: arc
+        radius: 5
+        angle: 240
+        height: 3
+  cinder_breath:
+    animation: cinder_breath    # 2.6 s; lower and glow for about 1.2 s, then one cone hit
+    range: [0, 8]               # brief: 8-block frontal cone
+    cooldown: 8
+    phases: [2]                 # phase 2 only
+    timeline:
+      - { at: 0.5, show: breath_glow }
+      - { at: 0.75, sound: entity.ravager.hurt, volume: 1.5, pitch: 0.5, bone: head }     # PLACEHOLDER
+      - at: [1.28, 1.42]        # one hit, no lingering fire and no repeated damage
+        damage: 12
+        shape: arc
+        radius: 8
+        angle: 60
+        height: 4
+      - { at: 2.05, hide: [breath_glow] }
+
+phases:
+  - at-health: 200
+    model: cinderwake_phase2
+    animation: phase_roar
+    swap-at: 0.95               # swap under the raised-head roar
+    invulnerable: true
+    display-name: "Cinderwake, the Kiln Drake"

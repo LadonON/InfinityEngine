@@ -1,0 +1,31 @@
+# Brief for the Hollow Astronomer: the milestone 8 checkpoint (Doc.md section 7).
+# The user answered "Use the suggestions" on 2026-12-20 to the 11-point brief; these are those suggestions.
+task: hollow_astronomer
+kind: mini-boss
+reference: none                 # the user gave no image; the description below is the reference
+look: >
+  A floating, legless robed figure with a bone mask, long thin hands and torn robe tails.
+  Its staff holds a cracked star crystal in a broken ring. Near-black indigo robes, pale bone,
+  cyan glow only in the eyes and the crystal. While it casts, the crystal changes to a lit
+  version with an animated texture.
+size_blocks: {height: 4, staff: 4.5, hover: 3}
+phases: 1
+animations:
+  idle: slow bob, robe and sleeves trailing; loops
+  walk: leans into the glide; used for all movement; loops
+  cast_bolt: draws the staff back, the crystal lights, then it thrusts
+  cast_summon: raises the staff overhead in both hands
+  staff_sweep: wide swing at anyone who gets close
+  hurt: short flinch of the head and torso
+  death: the crystal goes out and the robe collapses to the ground
+attacks:
+  star_bolts: {damage: 6, count: 3, path: homing, range: [6, 24], cooldown: 4, on-hit: slowness II for 2 s, telegraph: crystal lights 0.8 s before}
+  staff_sweep: {damage: 8, range: under 5, cooldown: 5, on-hit: knockback, telegraph: 0.6 s wind-up}
+  summon: {what: "2 minecraft:vex, at most 4 alive", range: up to 24, cooldown: 25, telegraph: staff raised 1.5 s}
+stats: {health: 200, armor: 4, speed: 3, keep-distance: [8, 14]}
+hitboxes: {head: 1.5, staff: 0}
+arena: 40 x 40 x 16 blocks on the test server; spawns when a player enters, 1 alive, respawn 60 s
+players: 1 to 5
+sounds: vanilla
+textures: all new, nothing from assets/
+boss_bar: {art: approved layout, colour: "#3FB8C9", range: 48, who: everyone in range}

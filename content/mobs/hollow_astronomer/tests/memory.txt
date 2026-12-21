@@ -1,0 +1,2 @@
+hits listed 13
+spawned and killed 12 | far ones 3 | IE {"ok":true,"mobs":0,"states":{},"props":0,"effects":0,"capped-effects":0,"attacks":0,"ranged":0,"capped-ranged":0,"summons":0,"capped-summons":56,"sounds":4173,"capped-sounds":0,"particles":101280,"capped-particles":0,"trails":0,"bars":0,"bar-viewers":0,"nametags":0,"trackers":0,"displays":0,"task-us":{"p50":22.9,"p95":39.1,"max":130.1,"avg":22.53},"tick":41599}

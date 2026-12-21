@@ -1,0 +1,10 @@
+# heap counts after a full GC, no mobs alive, 10:32
+dev.infinityengine.engine.BetterModelEngine$BetterModelHandle 1
+dev.infinityengine.engine.TrackerQueue 1
+-- 25 more mobs spawned with AI, fought and killed with nobody online
+mobs left 0
+dev.infinityengine.engine.BetterModelEngine$BetterModelHandle 1
+dev.infinityengine.engine.TrackerQueue 1
+-- 60 s later
+dev.infinityengine.engine.BetterModelEngine$BetterModelHandle 1
+dev.infinityengine.engine.TrackerQueue 1

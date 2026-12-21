@@ -1,0 +1,231 @@
+#### old jar
+== call_vexes cast_summon
+108 samples, best time shift -0.10 s
+torso         mean 0.07  worst 0.16 at 2.35 s
+head          mean 0.14  worst 0.27 at 1.85 s
+upper_right   mean 0.75  worst 1.17 at 2.10 s
+fore_right    mean 0.38  worst 0.68 at 0.60 s
+drape_right   mean 1.50  worst 2.54 at 1.85 s
+hand_right    mean 2.10  worst 3.31 at 1.85 s
+upper_left    mean 1.18  worst 1.94 at 1.90 s
+fore_left     mean 0.58  worst 1.00 at 2.70 s
+drape_left    mean 0.75  worst 1.14 at 1.90 s
+hand_left     mean 1.52  worst 2.33 at 1.80 s
+fingers_left  mean 0.86  worst 1.19 at 1.75 s
+robe_three    mean 0.15  worst 0.37 at 2.95 s
+staff_low     mean 0.26  worst 0.57 at 2.25 s
+staff_top     mean 0.10  worst 0.54 at 2.25 s
+ring_right    mean 0.07  worst 0.65 at 2.25 s
+ring_left     mean 0.06  worst 0.58 at 2.25 s
+box_head      mean 0.02  worst 0.25 at 2.25 s
+box_fore_right mean 0.03  worst 0.30 at 2.25 s
+box_hand_right mean 0.04  worst 0.39 at 0.40 s
+box_hand_left mean 0.04  worst 0.39 at 0.40 s
+box_ring_right mean 0.05  worst 0.58 at 2.25 s
+box_staff_a   mean 0.03  worst 0.39 at 0.40 s
+box_staff_e   mean 0.04  worst 0.48 at 2.25 s
+== star_bolts cast_bolt
+86 samples, best time shift -0.06 s
+torso         mean 0.09  worst 0.36 at 1.10 s
+head          mean 0.24  worst 0.57 at 1.05 s
+upper_right   mean 0.40  worst 1.20 at 1.30 s
+fore_right    mean 0.27  worst 1.45 at 1.10 s
+drape_right   mean 0.50  worst 1.50 at 1.25 s
+hand_right    mean 1.27  worst 3.27 at 1.25 s
+upper_left    mean 0.17  worst 0.45 at 1.00 s
+fore_left     mean 0.26  worst 0.70 at 1.10 s
+drape_left    mean 0.34  worst 0.99 at 1.10 s
+hand_left     mean 0.28  worst 0.74 at 1.10 s
+fingers_left  mean 0.28  worst 0.77 at 1.10 s
+robe_three    mean 0.13  worst 0.43 at 1.75 s
+staff_low     mean 0.50  worst 1.09 at 1.25 s
+staff_top     mean 0.18  worst 1.52 at 1.10 s
+ring_right    mean 0.11  worst 2.31 at 1.10 s
+ring_left     mean 0.08  worst 2.24 at 1.10 s
+box_head      mean 0.02  worst 0.48 at 1.10 s
+box_fore_right mean 0.04  worst 0.94 at 1.10 s
+box_hand_right mean 0.04  worst 1.04 at 1.10 s
+box_hand_left mean 0.03  worst 0.44 at 1.10 s
+box_ring_right mean 0.07  worst 2.16 at 1.10 s
+box_staff_a   mean 0.02  worst 0.15 at 1.10 s
+box_staff_e   mean 0.05  worst 1.71 at 1.10 s
+== staff_sweep staff_sweep
+71 samples, best time shift -0.10 s
+torso         mean 0.07  worst 0.15 at 0.65 s
+head          mean 0.20  worst 0.58 at 0.65 s
+upper_right   mean 0.46  worst 0.89 at 1.05 s
+fore_right    mean 0.45  worst 0.73 at 0.60 s
+drape_right   mean 0.61  worst 1.10 at 1.00 s
+hand_right    mean 1.34  worst 2.69 at 0.90 s
+upper_left    mean 0.21  worst 0.52 at 0.65 s
+fore_left     mean 0.26  worst 0.48 at 0.75 s
+drape_left    mean 0.24  worst 0.41 at 0.90 s
+hand_left     mean 0.25  worst 0.42 at 0.95 s
+fingers_left  mean 0.25  worst 0.48 at 0.65 s
+robe_three    mean 0.12  worst 0.30 at 1.35 s
+staff_low     mean 0.86  worst 1.55 at 0.90 s
+staff_top     mean 0.28  worst 0.50 at 0.90 s
+ring_right    mean 0.53  worst 0.86 at 0.70 s
+ring_left     mean 0.19  worst 0.55 at 0.75 s
+box_head      mean 0.02  worst 0.06 at 0.00 s
+box_fore_right mean 0.03  worst 0.18 at 0.85 s
+box_hand_right mean 0.03  worst 0.17 at 0.75 s
+box_hand_left mean 0.03  worst 0.11 at 0.85 s
+box_ring_right mean 0.07  worst 0.39 at 0.85 s
+box_staff_a   mean 0.05  worst 0.24 at 0.85 s
+box_staff_e   mean 0.05  worst 0.28 at 0.75 s
+#### old jar, same-tick samples only
+== call_vexes cast_summon
+127 samples, best time shift -0.06 s
+torso         mean 0.07  worst 0.16 at 2.40 s
+head          mean 0.14  worst 0.27 at 1.85 s
+upper_right   mean 0.76  worst 1.17 at 2.05 s
+fore_right    mean 0.37  worst 0.68 at 0.55 s
+drape_right   mean 1.49  worst 2.54 at 1.85 s
+hand_right    mean 2.09  worst 3.30 at 1.85 s
+upper_left    mean 1.17  worst 1.94 at 1.85 s
+fore_left     mean 0.56  worst 1.01 at 2.65 s
+drape_left    mean 0.73  worst 1.14 at 1.85 s
+hand_left     mean 1.51  worst 2.35 at 1.80 s
+fingers_left  mean 0.85  worst 1.19 at 1.80 s
+robe_three    mean 0.13  worst 0.36 at 2.85 s
+staff_low     mean 0.26  worst 0.48 at 2.30 s
+staff_top     mean 0.08  worst 0.21 at 2.20 s
+ring_right    mean 0.05  worst 0.24 at 2.20 s
+ring_left     mean 0.04  worst 0.18 at 2.20 s
+box_head      mean 0.02  worst 0.10 at 0.00 s
+box_fore_right mean 0.02  worst 0.11 at 0.00 s
+box_hand_right mean 0.03  worst 0.12 at 2.20 s
+box_hand_left mean 0.03  worst 0.11 at 2.10 s
+box_ring_right mean 0.04  worst 0.19 at 2.20 s
+box_staff_a   mean 0.03  worst 0.12 at 0.00 s
+box_staff_e   mean 0.03  worst 0.16 at 2.20 s
+== star_bolts cast_bolt
+87 samples, best time shift -0.06 s
+torso         mean 0.09  worst 0.22 at 1.30 s
+head          mean 0.24  worst 0.57 at 1.05 s
+upper_right   mean 0.40  worst 1.20 at 1.30 s
+fore_right    mean 0.27  worst 0.70 at 1.10 s
+drape_right   mean 0.49  worst 1.50 at 1.25 s
+hand_right    mean 1.26  worst 3.27 at 1.25 s
+upper_left    mean 0.17  worst 0.45 at 1.00 s
+fore_left     mean 0.26  worst 0.51 at 1.10 s
+drape_left    mean 0.34  worst 0.76 at 1.15 s
+hand_left     mean 0.28  worst 0.62 at 1.20 s
+fingers_left  mean 0.28  worst 0.64 at 1.10 s
+robe_three    mean 0.12  worst 0.43 at 1.75 s
+staff_low     mean 0.49  worst 1.09 at 1.25 s
+staff_top     mean 0.16  worst 0.52 at 1.20 s
+ring_right    mean 0.09  worst 0.55 at 1.20 s
+ring_left     mean 0.06  worst 0.38 at 1.20 s
+box_head      mean 0.02  worst 0.11 at 0.00 s
+box_fore_right mean 0.03  worst 0.21 at 1.20 s
+box_hand_right mean 0.03  worst 0.20 at 1.20 s
+box_hand_left mean 0.02  worst 0.15 at 1.20 s
+box_ring_right mean 0.05  worst 0.39 at 1.20 s
+box_staff_a   mean 0.02  worst 0.13 at 0.00 s
+box_staff_e   mean 0.04  worst 0.30 at 1.20 s
+== staff_sweep staff_sweep
+72 samples, best time shift -0.06 s
+torso         mean 0.07  worst 0.15 at 0.60 s
+head          mean 0.20  worst 0.57 at 0.60 s
+upper_right   mean 0.45  worst 0.90 at 1.00 s
+fore_right    mean 0.45  worst 0.73 at 0.55 s
+drape_right   mean 0.61  worst 1.13 at 0.90 s
+hand_right    mean 1.33  worst 2.69 at 0.85 s
+upper_left    mean 0.21  worst 0.51 at 0.70 s
+fore_left     mean 0.26  worst 0.47 at 0.75 s
+drape_left    mean 0.23  worst 0.43 at 0.90 s
+hand_left     mean 0.25  worst 0.44 at 0.70 s
+fingers_left  mean 0.25  worst 0.48 at 0.55 s
+robe_three    mean 0.11  worst 0.30 at 1.30 s
+staff_low     mean 0.85  worst 1.66 at 0.80 s
+staff_top     mean 0.28  worst 0.68 at 0.80 s
+ring_right    mean 0.54  worst 1.17 at 0.70 s
+ring_left     mean 0.18  worst 0.48 at 0.80 s
+box_head      mean 0.02  worst 0.09 at 0.00 s
+box_fore_right mean 0.04  worst 0.21 at 0.80 s
+box_hand_right mean 0.04  worst 0.22 at 0.70 s
+box_hand_left mean 0.03  worst 0.12 at 0.80 s
+box_ring_right mean 0.08  worst 0.49 at 0.80 s
+box_staff_a   mean 0.05  worst 0.29 at 0.80 s
+box_staff_e   mean 0.06  worst 0.36 at 0.70 s
+#### new jar, final
+== call_vexes cast_summon
+114 samples, best time shift -0.06 s
+torso         mean 0.01  worst 0.04 at 0.00 s
+head          mean 0.02  worst 0.10 at 0.65 s
+upper_right   mean 0.02  worst 0.16 at 0.65 s
+fore_right    mean 0.03  worst 0.29 at 0.65 s
+drape_right   mean 0.03  worst 0.34 at 0.65 s
+hand_right    mean 0.03  worst 0.38 at 0.65 s
+upper_left    mean 0.02  worst 0.22 at 0.65 s
+fore_left     mean 0.03  worst 0.36 at 0.65 s
+drape_left    mean 0.03  worst 0.38 at 0.65 s
+hand_left     mean 0.03  worst 0.38 at 0.65 s
+fingers_left  mean 0.03  worst 0.40 at 0.65 s
+robe_three    mean 0.02  worst 0.11 at 0.00 s
+staff_low     mean 0.03  worst 0.40 at 0.65 s
+staff_top     mean 0.04  worst 0.43 at 0.65 s
+ring_right    mean 0.05  worst 0.48 at 0.65 s
+ring_left     mean 0.05  worst 0.49 at 0.65 s
+box_head      mean 0.02  worst 0.12 at 0.65 s
+box_fore_right mean 0.03  worst 0.31 at 0.65 s
+box_hand_right mean 0.03  worst 0.41 at 0.65 s
+box_hand_left mean 0.03  worst 0.38 at 0.65 s
+box_ring_right mean 0.04  worst 0.46 at 0.65 s
+box_staff_a   mean 0.03  worst 0.40 at 0.65 s
+box_staff_e   mean 0.04  worst 0.44 at 0.65 s
+worst sample, at 0.65 s: fits -0.06 s away, worst 0.10 there
+== star_bolts cast_bolt
+73 samples, best time shift -0.06 s
+torso         mean 0.02  worst 0.10 at 0.00 s
+head          mean 0.02  worst 0.13 at 1.10 s
+upper_right   mean 0.03  worst 0.17 at 1.20 s
+fore_right    mean 0.04  worst 0.21 at 1.10 s
+drape_right   mean 0.04  worst 0.23 at 1.10 s
+hand_right    mean 0.04  worst 0.29 at 1.10 s
+upper_left    mean 0.02  worst 0.10 at 0.00 s
+fore_left     mean 0.02  worst 0.14 at 1.35 s
+drape_left    mean 0.03  worst 0.18 at 1.35 s
+hand_left     mean 0.03  worst 0.29 at 1.35 s
+fingers_left  mean 0.03  worst 0.32 at 1.35 s
+robe_three    mean 0.02  worst 0.36 at 1.35 s
+staff_low     mean 0.03  worst 0.12 at 0.00 s
+staff_top     mean 0.05  worst 0.43 at 1.10 s
+ring_right    mean 0.07  worst 0.68 at 1.10 s
+ring_left     mean 0.07  worst 0.76 at 1.10 s
+box_head      mean 0.02  worst 0.13 at 1.10 s
+box_fore_right mean 0.04  worst 0.21 at 1.10 s
+box_hand_right mean 0.04  worst 0.29 at 1.10 s
+box_hand_left mean 0.03  worst 0.29 at 1.35 s
+box_ring_right mean 0.07  worst 0.68 at 1.10 s
+box_staff_a   mean 0.03  worst 0.17 at 1.10 s
+box_staff_e   mean 0.05  worst 0.53 at 1.10 s
+worst sample, at 1.10 s: fits -0.05 s away, worst 0.03 there
+== staff_sweep staff_sweep
+68 samples, best time shift -0.06 s
+torso         mean 0.02  worst 0.10 at 0.00 s
+head          mean 0.02  worst 0.11 at 0.00 s
+upper_right   mean 0.03  worst 0.16 at 0.80 s
+fore_right    mean 0.04  worst 0.21 at 0.80 s
+drape_right   mean 0.04  worst 0.20 at 0.70 s
+hand_right    mean 0.04  worst 0.21 at 0.70 s
+upper_left    mean 0.02  worst 0.10 at 0.00 s
+fore_left     mean 0.03  worst 0.11 at 0.80 s
+drape_left    mean 0.03  worst 0.12 at 0.80 s
+hand_left     mean 0.03  worst 0.13 at 0.80 s
+fingers_left  mean 0.04  worst 0.16 at 0.80 s
+robe_three    mean 0.02  worst 0.16 at 0.00 s
+staff_low     mean 0.05  worst 0.22 at 0.15 s
+staff_top     mean 0.05  worst 0.30 at 0.70 s
+ring_right    mean 0.08  worst 0.49 at 0.70 s
+ring_left     mean 0.08  worst 0.49 at 0.70 s
+box_head      mean 0.02  worst 0.11 at 0.00 s
+box_fore_right mean 0.04  worst 0.21 at 0.80 s
+box_hand_right mean 0.04  worst 0.22 at 0.70 s
+box_hand_left mean 0.03  worst 0.12 at 0.80 s
+box_ring_right mean 0.08  worst 0.49 at 0.80 s
+box_staff_a   mean 0.06  worst 0.29 at 0.80 s
+box_staff_e   mean 0.06  worst 0.36 at 0.70 s
+worst sample, at 0.80 s: fits +0.01 s away, worst 0.40 there

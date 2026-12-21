@@ -1,0 +1,9 @@
+online 25
+bots near -7.5 120.0 -6.5
+samples 55 | displays max 203 | summons max 20 | bolts max 4 | attacks seen 54 ['call_vexes', 'staff_sweep', 'star_bolts']
+stats {"ok": true, "mobs": 5, "states": {"attack": 2, "chase": 3}, "props": 0, "effects": 0, "capped-effects": 0, "attacks": 2, "ranged": 1, "capped-ranged": 0, "summons": 20, "capped-summons": 0, "sounds": 746, "capped-sounds": 0, "particles": 16529, "capped-particles": 0, "trails": 2, "bars": 5, "bar-viewers": 125, "nametags": 0, "trackers": 6, "displays": 197, "task-us": {"max": 17056.6, "p95": 16281.3, "p50": 6425.5, "avg": 6953.6}, "tick": 18707}
+IE {"ok":true,"removed":"86adf187"}
+IE {"ok":true,"removed":"eb936a96"}
+IE {"ok":true,"removed":"02b5af72"}
+IE {"ok":true,"removed":"965620ae"}
+IE {"ok":true,"removed":"d7ccc2b8"}

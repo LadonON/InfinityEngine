@@ -1,0 +1,33 @@
+# Local secrets (RCON password and similar). Never commit these.
+.mcflow/
+checkpoints/
+
+# Test server: only the README is tracked. The Paper jar, worlds, logs and screenshots stay local.
+server/*
+!server/README.md
+
+# Build output
+build/
+.gradle/
+out/
+*.class
+
+# Editors and OS files
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Python bytecode
+__pycache__/
+*.py[cod]
+
+# Generated skill links and agent definitions. The source files live in modules/ and .claude/.
+/.agents/skills/
+/.codex/agents/
+/.claude/agents/core/
+/.claude/agents/mobs/
+/.claude/skills/core-orchestrator/
+/.claude/skills/mobs-complex-mobs/
+/.claude/skills/mobs-3dixel/

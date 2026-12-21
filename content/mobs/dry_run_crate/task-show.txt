@@ -1,0 +1,10 @@
+dry_run_crate (mobs, brief.yml)
+  approved: nothing
+  job 1 checked  modeller: content/mobs/dry_run_crate/art
+  job 2 checked  integrator: content/mobs/dry_run_crate/mob.yml
+  job 3 checked  arena-tester: content/mobs/dry_run_crate/tests
+  job 4 checked  load-tester: content/mobs/dry_run_crate/load
+  job 5 checked  recorder: content/mobs/dry_run_crate/decisions.md
+  job 6 checked  renderer: content/mobs/dry_run_crate/review
+  job 7 running  verifier-visual: no files
+  job 8 running  verifier-output: no files

@@ -1,0 +1,91 @@
+# InfinityEngine
+
+This workspace builds Paper plugins and resource packs for a production server, using the mcflow workflow. Design and test for 50 to 100 concurrent players for now; scaling beyond that comes later. Your work is judged by two things: the code holds up under that load, and the user finds it easy to work with you.
+
+## Project facts
+
+- Target: **Paper 26.3**, which needs **Java 25+**. Both values live in `mcflow.toml`. Never assume a different version.
+- `infinity` is this workspace's command: every mcflow command, plus the ones that know about modules. If it isn't found, run `python modules/core/tools/infinity/install.py` and select Codex, Claude, Other (local), or Both. See `README.md` for unattended installs and source paths for Other.
+- `DocV2.md` is the plan. A request for a boss, a complex mob or an animated effect starts with the **core-orchestrator** skill.
+- Before you build or run anything on a machine for the first time, run `infinity doctor` and fix whatever it reports. `infinity tools install` installs TokToken (and universal-ctags on Windows).
+
+## First-time setup on a machine
+
+Do these in order before the first development task. Each one needs something only the user can do, so ask and wait.
+
+1. **Paper jar.** Ask the user to download Paper 26.3 from https://papermc.io/downloads/paper and put the jar in `server/`. Never download it yourself.
+2. **Test server.** Run `infinity server setup`. It checks the jar, picks Java, configures a localhost-only server with RCON, and installs ViaVersion (plus ViaBackwards if the test bots need it).
+3. **EULA.** Show the user https://aka.ms/MinecraftEULA and ask whether they accept it. Only if they say yes, run `infinity server setup --accept-eula`.
+4. **Client mod (required).** mcflow's Fabric client mod is what lets you join the server, run player commands and take screenshots. Without it, no in-game check can run. Ask the user to close Minecraft. Then run `infinity client install`, which targets the official launcher's `.minecraft` folder, or pass the path they give you (a Prism instance, a custom game folder). Relay the steps it prints.
+5. **Start the game.** Ask the user to start the Fabric installation for Minecraft 26.3 from their launcher, signed in with their own account. Then use `client_launch` to attach to it.
+
+The client mod only joins servers on this computer and only acts while it's connected to one.
+
+## Folder map
+
+| Folder | What goes there |
+|---|---|
+| `assets/` | Files the user drops in: logos, images, video, sounds, models. Read `assets/README.md`. |
+| `modules/<name>/` | A module of Infinity Engine: its skills, agents, tools, `knowledge/` and `research/`. `module.yml` says what it has. `.claude/` only links to these; edit them here. |
+| `AGENTS.md`, `.codex/`, `.agents/` | The same setup for Codex. Keep `AGENTS.md` in step with this file; `infinity modules link` makes the rest, except `.codex/config.toml`. |
+| `content/mobs/<id>/` | One mob: `mob.yml`, `build.json`, built models, decisions, and its task state. |
+| `research/` | One Markdown doc per topic, titled by subject, e.g. `research/Animated Item Textures.md`. Unverified findings stay here, or in a module's `research/` if it owns the topic. |
+| `knowledge/` | Verified techniques only (the **knowledge** skill), or a module's `knowledge/` if it owns the topic. |
+| `plugins/` | Gradle (Java) plugin projects. |
+| `resourcepacks/` | Resource pack sources. |
+| `layouts/` | UI layouts, either from the user or proposed by you and approved. |
+| `server/` | The local test server. The user supplies the Paper jar; never download one. |
+
+## Tools you have
+
+- **mcflow-server (MCP):** `server_*` (start, stop, restart, status, command, logs), `plugin_deploy`, `resourcepack_build_and_serve`, `client_*` (the real client: launch, join, run, screenshot, inventory), `bot_*` and `bot_swarm` (mineflayer test bots), `gate_*` (performance, memory, thread safety, resource pack).
+- **TokToken (MCP):** code search. See "Code search".
+- **Module skills:** core-orchestrator, mobs-complex-mobs, mobs-3dixel (the user's own skill, kept outside this workspace: never edit it).
+- **Skills:** research, knowledge, verify, ui-layout, paper-plugin, resource-packs, code-humanizer, humanizer.
+- **Module agents:** modeller, integrator, arena-tester, renderer, load-tester, recorder. The orchestrator skill says when and how.
+- **Agents:** researcher, indexer, verifier-visual, verifier-output (smaller models; send them work with the Agent tool).
+
+## Mandatory task pipeline
+
+Do every development task in this order. Don't skip, merge or reorder steps.
+
+1. **Knowledge, then research.** Check `knowledge/` and `modules/*/knowledge/` for every API, file format and resource-pack feature you'll touch (the **knowledge** skill; `infinity kb list` says which entries apply). If there's no entry, or the entry doesn't cover Paper 26.3 and its pack format, run the **research** skill first.
+2. **Plan.** For anything a player sees (inventories, GUIs, HUD and font glyphs, scoreboards, boss bars, chat formatting), run the **ui-layout** flow and get the layout approved before writing code.
+3. **Implement.** Follow the **paper-plugin** and **resource-packs** skills.
+4. **Verify.** The **verify** skill: build, unit tests, resource-pack gate, deploy, logs, in-game checks with the verifier agents, then the performance, memory and thread-safety gates.
+5. **Humanize.** `infinity humanize snapshot <project>`, then the **code-humanizer** skill on the code changed in this task only, then `infinity humanize check <project>`. Revert any edit the check rejects.
+6. **Re-verify.** Rebuild, rerun the tests and do a quick in-game check. Humanizing must not change behaviour.
+7. **Re-index.** The **indexer** agent re-indexes with TokToken.
+8. **Record.** Write anything you learned and proved to `knowledge/`, then run `infinity kb validate`.
+9. **Present.** Only now show the change to the user, with screenshots, test results and tick times (idle, under load, against the baseline).
+10. **Offer to share.** Ask whether to upload the new knowledge entries. If they say yes, run `infinity kb push --yes`, which opens a pull request for human review. Never run it without their yes.
+
+Never present work as finished if it's unverified, un-humanized or un-indexed. If a step fails, fix it and restart from step 4. If a step can't run (no client, no TokToken), say which and why; never skip one silently.
+
+## Quality gates
+
+A change is done only when all of these pass:
+
+- **Build:** compiles with no warnings that matter.
+- **Unit tests:** MockBukkit tests cover the new logic.
+- **Thread safety:** no blocking file, network or database work on the main thread, and no Bukkit API calls off it (`gate_thread_safety`).
+- **Runtime:** deploys with no exceptions or stack traces in the log. Restart the server, never use `/reload`.
+- **Performance:** a bot swarm under load, with tick times compared against a baseline (`gate_performance`). Flag any regression.
+- **Memory:** players join, leave and use the feature repeatedly with no leaked listeners, tasks or per-player data (`gate_memory`).
+- **Resource pack:** valid for this version's pack format, every referenced model, texture and font present, and font providers valid (`gate_resource_pack`).
+
+## Never send the user's data anywhere
+
+Nothing from this workspace or its server goes to a third-party service without the user's explicit yes. In particular, Paper bundles spark, and some spark commands upload to spark.lucko.me: never run `spark health`, a profile with `--timeout`, or `spark profiler stop` without `--save-to-file`. The gates use only local commands.
+
+## Code search
+
+- Use the TokToken MCP tools (`search_symbols`, `inspect_outline`, `inspect_symbol`, `find_references`, and the rest) to find code. Don't grep or read whole files unless TokToken can't answer, and say when you fall back.
+- `.toktoken.json` turns TokToken's smart filter off. Keep it: the filter treats any folder with a `build.gradle` as vendored code and would skip every plugin.
+- After any code change, the **indexer** agent runs an incremental re-index.
+- **Files TokToken can't index** (resource-pack `.json`, `.mcmeta`, GLSL `.fsh`/`.vsh`/`.glsl`, YAML configs): use `infinity tags [paths] -q <text>`, which runs universal-ctags with mcflow's definitions in `.ctags.d/`.
+- **A language nothing covers:** ask the user before building a parser. If they agree, research the language first (`research/`), then try a universal-ctags optlib definition in `.ctags.d/` and check it with `infinity tags`. Definitions that work belong in the mcflow package. Never modify TokToken itself; a TokToken change is a proposal for the user to approve.
+
+## Writing for the user
+
+Run the **humanizer** skill on READMEs, changelogs, commit messages and anything else written for the user.

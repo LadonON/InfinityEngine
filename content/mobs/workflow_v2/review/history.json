@@ -1,0 +1,103 @@
+{
+  "walk": [
+    {
+      "version": 1,
+      "source": "content\\mobs\\blightbone_hound\\models\\blightbone_hound.bbmodel",
+      "duration": 1.2,
+      "digest": "e54fb53a95173fcb93c87084e37fc619990cb79dac7f3b0958359a5ab0d2be38",
+      "view": {
+        "scale": 1.8821262347716186,
+        "target": [
+          0.0,
+          34.50872438528244,
+          -7.233212169518705
+        ],
+        "ground": -0.02184519353458203,
+        "radius": 46.634869486180285,
+        "pitch": 20,
+        "foot": [
+          1.0138279895865674,
+          14.18181930189033
+        ]
+      },
+      "yaw": -42,
+      "size": [
+        336,
+        240
+      ],
+      "hit": [],
+      "notes": [
+        {
+          "time": 0.3,
+          "words": "Show the paw contacts at 0.3, 0.6, 0.9 and 1.2 seconds"
+        }
+      ]
+    },
+    {
+      "version": 2,
+      "source": "content\\mobs\\blightbone_hound\\models\\blightbone_hound.bbmodel",
+      "duration": 1.2,
+      "digest": "e54fb53a95173fcb93c87084e37fc619990cb79dac7f3b0958359a5ab0d2be38",
+      "contacts": [
+        0.3,
+        0.6,
+        0.9,
+        1.2
+      ],
+      "view": {
+        "scale": 1.8821262347716186,
+        "target": [
+          0.0,
+          34.50872438528244,
+          -7.233212169518705
+        ],
+        "ground": -0.02184519353458203,
+        "radius": 46.634869486180285,
+        "pitch": 20,
+        "foot": [
+          1.0138279895865674,
+          14.18181930189033
+        ]
+      },
+      "yaw": -42,
+      "size": [
+        336,
+        240
+      ],
+      "hit": [],
+      "notes": [],
+      "approval": "I approve the hound\u2019s walk with these contacts"
+    }
+  ],
+  "idle": [
+    {
+      "version": 1,
+      "source": "content\\mobs\\blightbone_hound\\models\\blightbone_hound.bbmodel",
+      "duration": 4.0,
+      "digest": "16db724d32541d47de1eace127169728aec40d6600c5e1129ab84eb5ade7dd98",
+      "contacts": [],
+      "view": {
+        "scale": 1.8542683533163842,
+        "target": [
+          -1.2511365931545697,
+          35.81549094697332,
+          -7.067180830373314
+        ],
+        "ground": -0.03385900945099074,
+        "radius": 46.39715100871056,
+        "pitch": 20,
+        "foot": [
+          1.6059449754184472,
+          16.033691431712366
+        ]
+      },
+      "yaw": -42,
+      "size": [
+        336,
+        240
+      ],
+      "hit": [],
+      "notes": []
+    }
+  ]
+}

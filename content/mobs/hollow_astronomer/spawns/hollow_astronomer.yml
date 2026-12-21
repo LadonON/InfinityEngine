@@ -1,0 +1,8 @@
+# The Hollow Astronomer's arena on the test server: 40 x 40 x 16 blocks, one alive, back 60 s after it dies.
+mob: hollow_astronomer
+where: { world: world, point: [5000, 150, 5000], yaw: 0 }
+when: { player-enters: arena }
+count: 1
+limit: 1
+respawn: 60
+arena: [[4980, 150, 4980], [5020, 166, 5020]]

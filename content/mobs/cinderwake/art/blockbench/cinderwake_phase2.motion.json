@@ -1,0 +1,13 @@
+{
+  "fps": 50,
+  "loops": {
+    "idle": "loop",
+    "walk": "loop",
+    "bite": "once",
+    "tail_sweep": "once",
+    "cinder_breath": "once",
+    "phase_roar": "once",
+    "death": "hold"
+  },
+  "phase": 2
+}

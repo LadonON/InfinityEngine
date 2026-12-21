@@ -1,0 +1,241 @@
+{
+  "idle": [
+    {
+      "version": 1,
+      "source": "content\\mobs\\cinderwake\\models\\cinderwake_phase1.bbmodel",
+      "duration": 2.4,
+      "digest": "d4ae1462e41cf984d21ba03a8162cce5741359ef76057e4819d7b6e5911d7d79",
+      "contacts": [],
+      "view": {
+        "scale": 1.9519971967030296,
+        "target": [
+          0.0,
+          31.566778958164544,
+          -12.21339129203556
+        ],
+        "ground": 0.16016934667336802,
+        "radius": 50.95941832579232,
+        "pitch": 20,
+        "foot": [
+          2.894851093995679,
+          -9.898538624038569
+        ]
+      },
+      "yaw": -42,
+      "size": [
+        336,
+        240
+      ],
+      "hit": [],
+      "notes": [],
+      "approval": "All is approved by the user (2026-12-20)"
+    }
+  ],
+  "walk": [
+    {
+      "version": 1,
+      "source": "content\\mobs\\cinderwake\\models\\cinderwake_phase1.bbmodel",
+      "duration": 1.8,
+      "digest": "61c159c9e07712ade0164fb7739505230abf89fe07f5385826168f8c026cb0dc",
+      "contacts": [],
+      "view": {
+        "scale": 1.9756368789176433,
+        "target": [
+          0.0037481313011511475,
+          32.121021197250634,
+          -12.313191730819351
+        ],
+        "ground": 0.4874715311994864,
+        "radius": 46.367948819663646,
+        "pitch": 20,
+        "foot": [
+          -2.342104229319285,
+          -3.5669676480247334
+        ]
+      },
+      "yaw": -42,
+      "size": [
+        336,
+        240
+      ],
+      "hit": [],
+      "notes": [],
+      "approval": "All is approved by the user (2026-12-20)"
+    }
+  ],
+  "bite": [
+    {
+      "version": 1,
+      "source": "content\\mobs\\cinderwake\\models\\cinderwake_phase1.bbmodel",
+      "duration": 1.6,
+      "digest": "08a9de480992d43a41596eb5832fb12940dbd3cd7648d018f0429924837eb3c0",
+      "contacts": [],
+      "view": {
+        "scale": 1.921976372467457,
+        "target": [
+          0.0,
+          31.54205396329087,
+          -13.100450421457467
+        ],
+        "ground": -0.014664517748188555,
+        "radius": 49.46624065494989,
+        "pitch": 20,
+        "foot": [
+          -5.909773379921425,
+          -7.145303528575505
+        ]
+      },
+      "yaw": -42,
+      "size": [
+        336,
+        240
+      ],
+      "hit": [
+        [
+          0.7,
+          0.84
+        ]
+      ],
+      "notes": [],
+      "approval": "All is approved by the user (2026-12-20)"
+    }
+  ],
+  "tail_sweep": [
+    {
+      "version": 1,
+      "source": "content\\mobs\\cinderwake\\models\\cinderwake_phase1.bbmodel",
+      "duration": 2.4,
+      "digest": "fef9457e61596f63085c1361b5114452c0b45868c97df673e10e0e94cb6bff7a",
+      "contacts": [],
+      "view": {
+        "scale": 1.7083234537323868,
+        "target": [
+          -1.4513305936104715,
+          31.534529596099993,
+          -12.168056289540353
+        ],
+        "ground": 0.1063657703011045,
+        "radius": 37.71614125773113,
+        "pitch": 20,
+        "foot": [
+          -1.023346421933799,
+          5.344147958963861
+        ]
+      },
+      "yaw": -42,
+      "size": [
+        336,
+        240
+      ],
+      "hit": [
+        [
+          1.0,
+          1.18
+        ]
+      ],
+      "notes": [],
+      "approval": "All is approved by the user (2026-12-20)"
+    }
+  ],
+  "cinder_breath": [
+    {
+      "version": 1,
+      "source": "content\\mobs\\cinderwake\\models\\cinderwake_phase1.bbmodel",
+      "duration": 2.6,
+      "digest": "c5421f0ba7c76cba2c14aaa3defff98bb344cb9062b75894024f85b8b9d289cc",
+      "contacts": [],
+      "view": {
+        "scale": 1.9904691449609964,
+        "target": [
+          0.0,
+          30.88640938847888,
+          -8.923826967609408
+        ],
+        "ground": -0.02343918544709145,
+        "radius": 49.805210058369404,
+        "pitch": 20,
+        "foot": [
+          0.0,
+          -8.542791305191816
+        ]
+      },
+      "yaw": -42,
+      "size": [
+        336,
+        240
+      ],
+      "hit": [
+        [
+          1.28,
+          1.42
+        ]
+      ],
+      "notes": [],
+      "approval": "All is approved by the user (2026-12-20)"
+    }
+  ],
+  "phase_roar": [
+    {
+      "version": 1,
+      "source": "content\\mobs\\cinderwake\\models\\cinderwake_phase1.bbmodel",
+      "duration": 2.4,
+      "digest": "3803ed184948860ca4f5119998192cedd2ed32d18239a8db6c8ba3d7e04d0ec6",
+      "contacts": [],
+      "view": {
+        "scale": 1.7012746832403343,
+        "target": [
+          0.0,
+          40.354458781377446,
+          -6.9243247290243275
+        ],
+        "ground": 0.1943441393777765,
+        "radius": 52.57870224121145,
+        "pitch": 20,
+        "foot": [
+          -5.817088073470005,
+          -7.8109981219258335
+        ]
+      },
+      "yaw": -42,
+      "size": [
+        336,
+        240
+      ],
+      "hit": [],
+      "notes": [],
+      "approval": "All is approved by the user (2026-12-20)"
+    }
+  ],
+  "death": [
+    {
+      "version": 1,
+      "source": "content\\mobs\\cinderwake\\models\\cinderwake_phase1.bbmodel",
+      "duration": 2.8,
+      "digest": "86aa5412305da6edce284475f6aad8b48a0b696156e2b54240181162ff97dd4f",
+      "contacts": [],
+      "view": {
+        "scale": 1.9137503446991422,
+        "target": [
+          0.0,
+          31.510743607979403,
+          -12.039699285774262
+        ],
+        "ground": -0.553821002423939,
+        "radius": 63.886881149002875,
+        "pitch": 20,
+        "foot": [
+          0.0,
+          -11.044584791350353
+        ]
+      },
+      "yaw": -42,
+      "size": [
+        336,
+        240
+      ],
+      "hit": [],
+      "notes": [],
+      "approval": "All is approved by the user (2026-12-20)"
+    }
+  ]
+}

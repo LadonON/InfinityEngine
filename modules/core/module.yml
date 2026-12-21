@@ -1,0 +1,9 @@
+# What this module is. Read by `infinity modules`; one `key: value` or `key: [a, b]` per line.
+version: 1
+name: core
+takes: []
+depends: []
+tools: [infinity]
+skills: [orchestrator]
+agents: [renderer, load-tester, recorder]
+java: [engine, timeline, fx, place, command, ui]

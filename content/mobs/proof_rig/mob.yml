@@ -1,0 +1,28 @@
+schema-version: 1
+# Engine test shape for Doc.md 8.10 and 8.11. Not a mob for players.
+id: proof_rig
+base: HUSK
+model: proof_rig
+stats: { health: 200, armor: 0, knockback-resistance: 1 }
+hitbox:
+  mode: bones
+  width: 1.5
+  height: 3.5
+  parts:
+    head: { damage: 2 }
+    leg_back: { damage: 0 }
+    horn: { break: { health: 10 } }
+walk-speed: 1
+held: { right: iron_sword }
+hidden: flame
+animations: { idle: loop, walk: loop }
+attacks:
+  slash:
+    animation: slash
+    range: [0, 5]
+    cooldown: 5
+    timeline:
+      - { at: 1.0, show: flame }
+      - { at: 1.0, hold: blaze_rod }
+      - { at: [1.5, 1.7], damage: 4, shape: circle, radius: 5 }
+  rear: { animation: rear }

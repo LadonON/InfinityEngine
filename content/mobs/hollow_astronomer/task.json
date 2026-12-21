@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "task": "hollow_astronomer",
+  "module": "mobs",
+  "started": "2026-12-20T08:52:26",
+  "approvals": {
+    "model": {
+      "at": "2026-12-20T09:14:28",
+      "user_said": "Approve both"
+    },
+    "textures": {
+      "at": "2026-12-20T09:14:29",
+      "user_said": "Approve both"
+    },
+    "animation:idle": {
+      "at": "2026-12-20T09:29:34",
+      "user_said": "Approve all"
+    },
+    "animation:walk": {
+      "at": "2026-12-20T09:29:34",
+      "user_said": "Approve all"
+    },
+    "animation:cast_bolt": {
+      "at": "2026-12-20T09:29:34",
+      "user_said": "Approve all"
+    },
+    "animation:cast_summon": {
+      "at": "2026-12-20T09:29:34",
+      "user_said": "Approve all"
+    },
+    "animation:hurt": {
+      "at": "2026-12-20T09:29:34",
+      "user_said": "Approve all"
+    },
+    "animation:death": {
+      "at": "2026-12-20T09:29:35",
+      "user_said": "Approve all"
+    },
+    "textures:star_bolt": {
+      "at": "2026-12-20T09:29:35",
+      "user_said": "Approve all"
+    },
+    "animation:staff_sweep": {
+      "at": "2026-12-20T11:04:21",
+      "user_said": "Approve the sweep"
+    }
+  },
+  "jobs": []
+}

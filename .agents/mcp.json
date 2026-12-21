@@ -1,0 +1,17 @@
+{
+  "mcpServers": {
+    "toktoken": {
+      "command": "toktoken",
+      "args": [
+        "serve"
+      ]
+    },
+    "mcflow": {
+      "command": "mcflow",
+      "args": [
+        "server",
+        "mcp"
+      ]
+    }
+  }
+}

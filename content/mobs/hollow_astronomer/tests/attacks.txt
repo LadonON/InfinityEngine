@@ -1,0 +1,25 @@
+difficulty: The difficulty is Normal
+
+== star_bolts, player 12.0 blocks away: IE {"ok":true,"id":"03ad461d","attack":"star_bolts","seconds":2.2,"skipped":[]}
+  bolts in the air: 1 first seen 1.11 s after the order, speed 11.9 blocks/s
+  effect: [{id: "minecraft:slowness", duration: 39, amplifier: 1b, show_icon: 1b}]
+  health 200.0 -> 185.0, moved 0.00 blocks
+   {"health-after": 194.0, "attack": "star_bolts star_bolt", "health-before": 200.0, "target": "AstroBot", "window": -1, "mob": "03ad461d", "damage": 6.0, "tick": 9371}
+   {"health-after": 194.0, "attack": "star_bolts star_bolt", "health-before": 194.0, "target": "AstroBot", "window": -1, "mob": "03ad461d", "damage": 6.0, "tick": 9379}
+   {"health-after": 188.0, "attack": "star_bolts star_bolt", "health-before": 194.0, "target": "AstroBot", "window": -1, "mob": "03ad461d", "damage": 6.0, "tick": 9393}
+
+== staff_sweep, player 4.0 blocks away: IE {"ok":true,"id":"03ad461d","attack":"staff_sweep","seconds":1.8,"skipped":[]}
+  health 200.0 -> 183.0, moved 0.00 blocks
+   {"health-after": 192.0, "attack": "staff_sweep", "health-before": 200.0, "target": "AstroBot", "window": 0, "mob": "03ad461d", "damage": 8.0, "tick": 9453}
+
+== staff_sweep, player 4.8 blocks away: IE {"ok":true,"id":"03ad461d","attack":"staff_sweep","seconds":1.8,"skipped":[]}
+  health 200.0 -> 182.0, moved 0.00 blocks
+   {"health-after": 192.0, "attack": "staff_sweep", "health-before": 200.0, "target": "AstroBot", "window": 0, "mob": "03ad461d", "damage": 8.0, "tick": 9563}
+
+== staff_sweep, player 6.5 blocks away: IE {"ok":true,"id":"03ad461d","attack":"staff_sweep","seconds":1.8,"skipped":[]}
+  health 200.0 -> 182.0, moved 0.00 blocks
+
+== call_vexes twice, then a third time
+  summons alive: 4 capped: 0 | bot health 191.0
+  summons alive: 4 capped: 0 | bot health 191.0
+  summons alive: 4 capped: 0 | bot health 182.0

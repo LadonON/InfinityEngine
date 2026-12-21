@@ -1,0 +1,1 @@
+{"textures":{"0":"bettermodel:item/vaelen_vfx_slam_vaelen_vfx_impact","particle":"bettermodel:item/vaelen_vfx_slam_vaelen_vfx_impact"},"elements":[{"light_emission":15,"from":[-8.0,-8.0,8.0],"to":[24.0,24.0,8.0],"faces":{"north":{"uv":[10.484375,6.25,11.09375,6.859375],"tintindex":0,"texture":"#0"},"south":{"uv":[11.09375,6.25,10.484375,6.859375],"tintindex":0,"texture":"#0"}}}]}

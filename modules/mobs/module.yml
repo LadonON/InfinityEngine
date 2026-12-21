@@ -1,0 +1,14 @@
+# What this module is. Read by `infinity modules`; one `key: value` or `key: [a, b]` per line.
+version: 1
+name: mobs
+takes: [complex mobs, bosses, animated props, effect models]
+depends: [core]
+tools: [mobtool]
+skills: [complex-mobs]
+agents: [modeller, integrator, arena-tester]
+java: [mob, attack, define, spawn]
+content: content/mobs
+# Skills kept outside this workspace. Say where each one is with `infinity modules link --skill name=folder`.
+external-skills: [3dixel]
+needs-python: [PIL, numpy]
+needs-programs: [ffmpeg]

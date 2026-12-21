@@ -1,0 +1,45 @@
+{
+ "source": "build/box_check_src",
+ "budget": 60,
+ "budget_limit": 90,
+ "textures": {
+  "rename_emissive": true,
+  "faint_pixels": "opaque"
+ },
+ "models": {
+  "box_check": {
+   "budget": 60,
+   "hitboxes": [
+    "torso",
+    "robe_three",
+    "head",
+    "upper_right",
+    "fore_right",
+    "drape_right",
+    "hand_right",
+    "upper_left",
+    "fore_left",
+    "drape_left",
+    "hand_left",
+    "fingers_left",
+    "staff_low",
+    "staff_top",
+    "ring_right",
+    "ring_left",
+    "box_head",
+    "box_fore_right",
+    "box_hand_right",
+    "box_hand_left",
+    "box_ring_right",
+    "box_staff_a",
+    "box_staff_e"
+   ],
+   "keep": [
+    "star_dim",
+    "star_lit",
+    "staff_top",
+    "staff"
+   ]
+  }
+ }
+}

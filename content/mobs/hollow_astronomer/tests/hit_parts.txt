@@ -1,0 +1,56 @@
+== rest pose
+torso                          its box, at 1.19                   179.74 -> 178.43
+robe_three                     another part in front, at 1.53     178.43 -> 177.13
+panel_front                    its box, at 1.71                   177.13 -> 175.82
+panel_back                     its box, at 1.66                   175.82 -> 174.52
+panel_right                    its box, at 1.73                   174.52 -> 173.21
+panel_left                     its box, at 1.73                   173.21 -> 171.91
+box_head                       its box, at 1.36                   171.91 -> 169.92
+box_upper_right                its box, at 1.57                   169.92 -> 168.61
+box_fore_right                 its box, at 1.64                   168.61 -> 167.31
+box_drape_right                its box, at 1.79                   167.31 -> 166
+box_hand_right                 its box, at 1.80                   166 -> 164.7
+box_upper_left                 its box, at 1.65                   164.7 -> 163.39
+box_fore_left                  its box, at 1.60                   163.39 -> 162.09
+box_drape_left                 its box, at 1.79                   162.09 -> 160.78
+box_hand_left                  another part in front, at 1.46     160.78 -> 159.48
+box_fingers_left               its box, at 1.73                   159.48 -> 158.17
+box_ring_right                 its box, at 1.69                   158.17 -> 158.17
+box_ring_left                  its box, at 1.63                   158.17 -> 158.17
+box_staff_a                    its box, at 1.85                   158.17 -> 158.17
+box_staff_b                    its box, at 1.84                   158.17 -> 158.17
+box_staff_c                    its box, at 1.85                   158.17 -> 158.17
+box_staff_d                    its box, at 1.84                   158.17 -> 158.17
+box_staff_e                    its box, at 1.84                   158.17 -> 158.17
+air: above the hood            nothing to hit                     158.17 -> 158.17
+air: between staff and robe    nothing to hit                     158.17 -> 158.17
+air: between left hand and robe nothing to hit                     158.17 -> 158.17
+air: right of the staff        nothing to hit                     158.17 -> 158.17
+air: left of the left hand     nothing to hit                     158.17 -> 158.17
+air: under the left sleeve     nothing to hit                     158.17 -> 158.17
+air: above the left shoulder   nothing to hit                     158.17 -> 158.17
+air: in front of the robe      nothing to hit                     158.17 -> 158.17
+== call_vexes held at 1.8 s
+torso                          its box, at 1.19                   158.17 -> 156.87
+robe_three                     another part in front, at 1.15     156.87 -> 155.56
+panel_front                    its box, at 1.75                   155.56 -> 154.26
+panel_back                     its box, at 1.70                   154.26 -> 152.95
+panel_right                    its box, at 1.70                   152.95 -> 151.65
+panel_left                     its box, at 1.84                   151.65 -> 150.34
+box_head                       another part in front, at 1.30     150.34 -> 149.04
+box_upper_right                its box, at 1.68                   149.04 -> 147.73
+box_fore_right                 another part in front, at 2.44     147.73 -> 146.43
+box_drape_right                another part in front, at 2.61     146.43 -> 145.12
+box_hand_right                 another part in front, at 2.18     145.12 -> 143.82
+box_upper_left                 another part in front, at 0.89     143.82 -> 141.83
+box_fore_left                  another part in front, at 2.44     141.83 -> 140.52
+box_drape_left                 another part in front, at 2.42     140.52 -> 139.22
+box_hand_left                  another part in front, at 2.71     139.22 -> 137.91
+box_fingers_left               nothing to hit                     137.91 -> 137.91
+box_ring_right                 nothing to hit                     137.91 -> 137.91
+box_ring_left                  nothing to hit                     137.91 -> 137.91
+box_staff_a                    its box, at 2.73                   137.91 -> 137.91
+box_staff_b                    its box, at 2.28                   137.91 -> 137.91
+box_staff_c                    its box, at 1.92                   137.91 -> 137.91
+box_staff_d                    its box, at 1.73                   137.91 -> 137.91
+box_staff_e                    another part in front, at 1.94     137.91 -> 136.61

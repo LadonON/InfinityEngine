@@ -1,0 +1,60 @@
+# Stage 9 brief: Cinderwake, the Kiln Drake.
+# User decisions are quoted in substance; assistant implementation details are kept in decisions.md.
+task: cinderwake
+kind: boss
+reference: content/mobs/cinderwake/art/cinderwake-reference.png
+reference_note: >
+  The user's turnaround sheet is the primary visual reference for the first draft. It is copied
+  from the supplied clipboard file so it stays with the task. The written brief remains the source
+  for combat values, timing, arena and menu requirements.
+theme: >
+  Original grounded furnace dragon. Four heavy legs, low armored head, folded wings, long tail
+  with a blunt wedge tip. Charcoal scales, dull copper wing membranes, narrow amber seams along
+  the throat and chest.
+size_blocks: {width: 5, height: 4, length: 9, note: wings folded}
+animations:
+  idle: slow chest movement, grounded
+  walk: heavy and planted, grounded
+  bite: pull head back about 0.6 s, then snap forward
+  tail_sweep: plant front feet, visibly wind the tail about 0.9 s, then swing
+  cinder_breath: phase 2 only; lower head and brighten throat about 1.2 s, then frontal cone
+  phase_roar: raised-head pose marks the phase change at 200 HP
+  death: legs buckle, chest settles, head drops into a held pose
+textures:
+  emissive: amber on throat, chest seams and eyes
+  phase2: brighter orange glow if the existing engine supports it cleanly
+  silhouette: unchanged between phases
+  animated_textures: none
+combat:
+  health: 400
+  armor: 0
+  phases: 2
+  phase_change_at: 200
+  attacks:
+    bite: {damage: 8, reach_blocks: 3.5, shape: frontal, cooldown: 3, windup_seconds: 0.6, phases: [1, 2]}
+    tail_sweep: {damage: 10, radius_blocks: 5, cooldown: 6, windup_seconds: 0.9, phases: [1, 2]}
+    cinder_breath: {damage: 12, shape: frontal_cone, radius_blocks: 8, cooldown: 8, windup_seconds: 1.2, phases: [2], lingering_fire: false, repeat_damage: false}
+  engine_rule: use existing mob configuration and effects; no Java changes for the dragon
+arena:
+  size: 32 x 32 flat blocks
+  boundary: floor boundary
+  boss_spawn: center
+  player_entry: about 12 blocks from center
+  camera: clear view of the whole body
+  hazards: none
+  spawn_location: unused local test server location, only after live work is cleared
+  initial_bots: a few combat bots for tuning
+  load_target: project target 50 to 100 players; record actual bot counts and behavior per run
+mcflow_feature:
+  name: Cinderwake Arena
+  kind: simple inventory menu
+  title: Cinderwake Arena
+  slots:
+    enter: Enter arena, sends the player to the arena entry point
+    close: Close, dismisses the menu
+  separation: clearly separated slots
+  approval_required: layout spec and mockup before implementation
+state:
+  review_status: pending
+  server_client: untouched, awaiting user confirmation that shared server and client are free
+  java_changes_for_boss: none

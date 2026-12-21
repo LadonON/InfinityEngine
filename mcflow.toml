@@ -1,0 +1,11 @@
+# mcflow workspace settings. Change paper_version with care: run `mcflow doctor` afterwards.
+
+[project]
+name = "InfinityEngine"
+
+[minecraft]
+paper_version = "26.3"
+java_minimum = 25
+
+[knowledge]
+repo = "LadonON/mcflow-knowledge"

@@ -1,0 +1,193 @@
+{
+  "version": 1,
+  "task": "workflow_v2",
+  "module": "mobs",
+  "started": "2026-12-20T13:17:49",
+  "approvals": {
+    "animation:walk": {
+      "at": "2026-12-20T13:23:31",
+      "user_said": "I approve the hound\u2019s walk with these contacts"
+    }
+  },
+  "jobs": [
+    {
+      "id": 1,
+      "agent": "renderer",
+      "paths": [
+        "content/mobs/workflow_v2/review",
+        "modules/mobs/tools/mobtool/mobtool/review.py",
+        "modules/mobs/tools/mobtool/tests/test_review.py"
+      ],
+      "uses": [],
+      "status": "checked",
+      "started": "2026-12-20T13:17:56",
+      "reported": {
+        "at": "2026-12-20T13:25:17",
+        "note": "Walk v2 and approved contacts"
+      },
+      "checked": {
+        "at": "2026-12-20T13:25:18",
+        "note": "Inspected 4 paw contacts and user approval"
+      }
+    },
+    {
+      "id": 2,
+      "agent": "modeller",
+      "paths": [
+        "build/workflow_export",
+        "modules/mobs/tools/mobtool/mobtool/exporter.py",
+        "modules/mobs/tools/mobtool/tests/test_exporter.py"
+      ],
+      "uses": [],
+      "status": "checked",
+      "started": "2026-12-20T13:17:56",
+      "reported": {
+        "at": "2026-12-20T13:20:57",
+        "note": "Shared exporter, hound recreated from original poses"
+      },
+      "checked": {
+        "at": "2026-12-20T13:22:09",
+        "note": "Inspected hound lint JSON, 25 bones, no errors, 1 warning. Offline only."
+      }
+    },
+    {
+      "id": 3,
+      "agent": "integrator",
+      "paths": [
+        "build/workflow_analyze",
+        "modules/mobs/tools/mobtool/mobtool/analyze.py",
+        "modules/mobs/tools/mobtool/tests/test_analyze.py"
+      ],
+      "uses": [],
+      "status": "checked",
+      "started": "2026-12-20T13:17:56",
+      "reported": {
+        "at": "2026-12-20T13:22:09",
+        "note": "Vaelen and hound offline analysis"
+      },
+      "checked": {
+        "at": "2026-12-20T13:22:40",
+        "note": "Read six impact estimates in v.json and 1.06 speed in h.json"
+      }
+    },
+    {
+      "id": 4,
+      "agent": "load-tester",
+      "paths": [
+        "modules/mobs/tools/mobtool/mobtool/bots.cjs",
+        "modules/mobs/tools/mobtool/mobtool/loadtest.py",
+        "modules/mobs/tools/mobtool/tests/test_loadtest.py"
+      ],
+      "uses": [],
+      "status": "checked",
+      "started": "2026-12-20T13:20:57",
+      "reported": {
+        "at": "2026-12-20T18:59:30",
+        "note": "Vaelen baseline and 50 and 100 player runs"
+      },
+      "checked": {
+        "at": "2026-12-20T18:59:31",
+        "note": "Checked load reports, 46 displays and no failed workers on accepted runs"
+      }
+    },
+    {
+      "id": 5,
+      "agent": "arena-tester",
+      "paths": [
+        "modules/mobs/tools/mobtool/mobtool/arena.py",
+        "modules/mobs/tools/mobtool/mobtool/fight.py",
+        "modules/mobs/tools/mobtool/tests/test_fight.py"
+      ],
+      "uses": [],
+      "status": "checked",
+      "started": "2026-12-20T13:20:57",
+      "reported": {
+        "at": "2026-12-20T18:59:31",
+        "note": "Vaelen fight completed with survival bots"
+      },
+      "checked": {
+        "at": "2026-12-20T18:59:31",
+        "note": "build/fight2/fight.md 104.475s, phase transition, 508 strikes, zero hit log gaps"
+      }
+    },
+    {
+      "id": 6,
+      "agent": "renderer",
+      "paths": [
+        "content/mobs/workflow_v2/decisions.md",
+        "modules/mobs/tools/mobtool/mobtool/record.py",
+        "modules/mobs/tools/mobtool/tests/test_record.py"
+      ],
+      "uses": [],
+      "status": "checked",
+      "started": "2026-12-20T13:20:57",
+      "reported": {
+        "at": "2026-12-20T18:59:31",
+        "note": "Vaelen attack capture and contact sheets"
+      },
+      "checked": {
+        "at": "2026-12-20T18:59:31",
+        "note": "Checked build/check7/live/video with visual verifier, four sheets"
+      }
+    },
+    {
+      "id": 7,
+      "agent": "arena-tester",
+      "paths": [
+        "build/check7/live"
+      ],
+      "uses": [
+        "client",
+        "server"
+      ],
+      "status": "checked",
+      "started": "2026-12-20T18:35:55",
+      "reported": {
+        "at": "2026-12-20T18:38:10",
+        "note": "Handoff diff 0.01197, six attacks, phase change, death"
+      },
+      "checked": {
+        "at": "2026-12-20T18:38:10",
+        "note": "Checked report and commands in build/check7/live"
+      }
+    },
+    {
+      "id": 8,
+      "agent": "load-tester",
+      "paths": [
+        "build/check7/load"
+      ],
+      "uses": [
+        "server"
+      ],
+      "status": "checked",
+      "started": "2026-12-20T18:43:26",
+      "reported": {
+        "at": "2026-12-20T18:59:32",
+        "note": "Performance, memory and thread safety passed"
+      },
+      "checked": {
+        "at": "2026-12-20T18:59:32",
+        "note": "build/check7/load/perf3.json 7.3 and 8.9 ms, memory and thread JSON pass"
+      }
+    },
+    {
+      "id": 9,
+      "agent": "renderer",
+      "paths": [
+        "content/mobs/workflow_v2/review"
+      ],
+      "uses": [],
+      "status": "checked",
+      "started": "2026-12-20T19:00:32",
+      "reported": {
+        "at": "2026-12-20T19:01:53",
+        "note": "Rendered idle v1 in day and night"
+      },
+      "checked": {
+        "at": "2026-12-20T19:01:54",
+        "note": "Reviewed history and verified walk digest unchanged"
+      }
+    }
+  ]
+}

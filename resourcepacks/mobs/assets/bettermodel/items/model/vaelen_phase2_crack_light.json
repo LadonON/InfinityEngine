@@ -1,0 +1,1 @@
+{"model":{"type":"composite","models":[{"type":"model","model":"bettermodel:model/vaelen_phase2_crack_light_1","tints":[{"type":"custom_model_data","default":16777215}]},{"type":"model","model":"bettermodel:model/vaelen_phase2_crack_light_2","tints":[{"type":"custom_model_data","default":16777215}]}]}}

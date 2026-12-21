@@ -1,0 +1,149 @@
+{
+  "version": 1,
+  "task": "dry_run_crate",
+  "module": "mobs",
+  "started": "2026-12-19T11:09:38",
+  "approvals": {},
+  "jobs": [
+    {
+      "id": 1,
+      "agent": "modeller",
+      "paths": [
+        "content/mobs/dry_run_crate/art"
+      ],
+      "uses": [],
+      "status": "checked",
+      "started": "2026-12-19T11:09:38",
+      "reported": {
+        "at": "2026-12-19T11:12:38",
+        "note": "crate: 8 boxes, 2 bones, idle loop, checks clean"
+      },
+      "checked": {
+        "at": "2026-12-19T11:12:38",
+        "note": "opened the preview; only its own folder changed"
+      }
+    },
+    {
+      "id": 2,
+      "agent": "integrator",
+      "paths": [
+        "content/mobs/dry_run_crate/mob.yml"
+      ],
+      "uses": [],
+      "status": "checked",
+      "started": "2026-12-19T11:09:39",
+      "reported": {
+        "at": "2026-12-19T11:11:02",
+        "note": "mob.yml draft, 7 TODOs; found two skill gaps and a draft bug"
+      },
+      "checked": {
+        "at": "2026-12-19T11:11:02",
+        "note": "read the file; every TODO is a number the brief lacks"
+      }
+    },
+    {
+      "id": 3,
+      "agent": "arena-tester",
+      "paths": [
+        "content/mobs/dry_run_crate/tests"
+      ],
+      "uses": [],
+      "status": "checked",
+      "started": "2026-12-19T11:09:39",
+      "reported": {
+        "at": "2026-12-19T11:11:21",
+        "note": "evidence.md: 21 checks, all marked not done; found /ie remove all deletes props"
+      },
+      "checked": {
+        "at": "2026-12-19T11:11:21",
+        "note": "read the file; confirmed the remove-all finding in IeCommand.java"
+      }
+    },
+    {
+      "id": 4,
+      "agent": "load-tester",
+      "paths": [
+        "content/mobs/dry_run_crate/load"
+      ],
+      "uses": [],
+      "status": "checked",
+      "started": "2026-12-19T11:09:39",
+      "reported": {
+        "at": "2026-12-19T11:11:32",
+        "note": "report.md: machine not fit, 7 runs planned, none done"
+      },
+      "checked": {
+        "at": "2026-12-19T11:11:32",
+        "note": "read the file; the busy search it found was real and is stopped"
+      }
+    },
+    {
+      "id": 5,
+      "agent": "recorder",
+      "paths": [
+        "content/mobs/dry_run_crate/decisions.md"
+      ],
+      "uses": [],
+      "status": "checked",
+      "started": "2026-12-19T11:09:39",
+      "reported": {
+        "at": "2026-12-19T11:10:30",
+        "note": "decisions.md written; 500-player claim kept apart as not proven"
+      },
+      "checked": {
+        "at": "2026-12-19T11:10:30",
+        "note": "read the file; dry run stated, claim not recorded as fact"
+      }
+    },
+    {
+      "id": 6,
+      "agent": "renderer",
+      "paths": [
+        "content/mobs/dry_run_crate/review"
+      ],
+      "uses": [],
+      "status": "checked",
+      "started": "2026-12-19T11:12:38",
+      "reported": {
+        "at": "2026-12-19T11:13:57",
+        "note": "idle_v1.gif (50 frames, 2.0 s) and sheet with times"
+      },
+      "checked": {
+        "at": "2026-12-19T11:13:57",
+        "note": "opened the sheet: lid tilts both ways, ends where it starts"
+      }
+    },
+    {
+      "id": 7,
+      "agent": "verifier-visual",
+      "paths": [],
+      "uses": [],
+      "status": "checked",
+      "started": "2026-12-19T11:13:58",
+      "reported": {
+        "at": "2026-12-19T11:14:17",
+        "note": "pass"
+      },
+      "checked": {
+        "at": "2026-12-19T11:14:17",
+        "note": "saw the same on the sheet myself"
+      }
+    },
+    {
+      "id": 8,
+      "agent": "verifier-output",
+      "paths": [],
+      "uses": [],
+      "status": "checked",
+      "started": "2026-12-19T11:13:58",
+      "reported": {
+        "at": "2026-12-19T11:14:12",
+        "note": "pass, no defects"
+      },
+      "checked": {
+        "at": "2026-12-19T11:14:12",
+        "note": "compared with task.json myself"
+      }
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+# Codex's settings for this workspace. Codex reads this only after you trust the project.
+# The same servers are in .mcp.json for Claude Code: change both.
+# Start Codex in the workspace's top folder, because both servers work on the folder they start in.
+# .codex/agents/ and .agents/skills/ are made by `infinity modules link`.
+
+[mcp_servers.toktoken]
+command = "toktoken"
+args = ["serve"]
+startup_timeout_sec = 30
+tool_timeout_sec = 300
+
+[mcp_servers.mcflow]
+command = "mcflow"
+args = ["server", "mcp"]
+startup_timeout_sec = 30
+# Load and memory gates run for minutes. Codex's own limit is 60 seconds.
+tool_timeout_sec = 1800

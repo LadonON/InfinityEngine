@@ -1,0 +1,23 @@
+schema-version: 1
+# Dry-run draft from brief.yml, written by hand: no model has been exported yet.
+# Every TODO is something the brief doesn't say. The mob stays disabled while any is left.
+id: dry_run_crate
+base: TODO                    # hidden living entity; pick one about as wide as it is tall (the crate is 1 x 1)
+model: TODO                   # the built body model's name, from build.json once the export exists
+sight-trace: false
+
+stats: { health: TODO, armor: TODO, knockback-resistance: TODO }   # not in the brief
+hitbox: { width: 1, height: 1 }   # the brief's size_blocks; check against the model's extents
+walk-speed: TODO              # blocks per second; the parser accepts 0, but the brief doesn't say it stands still
+
+ai:
+  aggro-range: TODO           # left out, it defaults to 24 and the crate chases players
+
+animations:
+  idle: loop                  # brief: slow lid rattle, 2 s, looping
+
+effects: {}
+
+attacks: {}                   # brief: none
+
+phases: []

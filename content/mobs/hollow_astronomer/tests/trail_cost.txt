@@ -1,0 +1,12 @@
+run 1 dense   1 mobs: avg  2.59  p50  0.66  p95  7.83  max 11.52 ms
+run 1 dense   5 mobs: avg  5.02  p50  4.86  p95 13.55  max 18.99 ms
+run 1 nobolt  1 mobs: avg  1.29  p50  0.09  p95  6.89  max 10.37 ms
+run 1 nobolt  5 mobs: avg  4.81  p50  5.22  p95 11.11  max 15.58 ms
+run 1 none    1 mobs: avg  1.02  p50  0.06  p95  5.61  max 10.57 ms
+run 1 none    5 mobs: avg  4.65  p50  5.27  p95 14.17  max 16.18 ms
+run 2 dense   1 mobs: avg  1.46  p50  0.08  p95  6.74  max 12.74 ms
+run 2 dense   5 mobs: avg  5.43  p50  5.39  p95 14.14  max 17.78 ms
+run 2 nobolt  1 mobs: avg  2.19  p50  0.54  p95  6.70  max  7.85 ms
+run 2 nobolt  5 mobs: avg  4.58  p50  4.66  p95 13.83  max 15.65 ms
+run 2 none    1 mobs: avg  1.34  p50  0.09  p95  6.10  max  6.91 ms
+run 2 none    5 mobs: avg  4.35  p50  4.20  p95 12.47  max 27.17 ms

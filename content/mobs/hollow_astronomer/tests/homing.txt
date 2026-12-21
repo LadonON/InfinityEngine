@@ -1,0 +1,8 @@
+steps 0 blocks aside 0 s after the first bolt: 3 of 3 bolts hit
+steps 3 blocks aside 0.1 s after the first bolt: 3 of 3 bolts hit
+steps 3 blocks aside 0.6 s after the first bolt: 3 of 3 bolts hit
+steps 5 blocks aside 0.1 s after the first bolt: 3 of 3 bolts hit
+steps 5 blocks aside 0.8 s after the first bolt: 2 of 3 bolts hit
+steps 8 blocks aside 0.1 s after the first bolt: 3 of 3 bolts hit
+steps 8 blocks aside 0.9 s after the first bolt: 2 of 3 bolts hit
+left over: mobs 0 bolts 0

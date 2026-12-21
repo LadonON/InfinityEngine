@@ -1,0 +1,12 @@
+15328:
+Started recording 1. The result will be wronline 25
+bots near -1.5 120.0 -14.5
+samples 38 | displays max 412 | summons max 20 online 25
+bots near -1.5 120.0 -14.5
+samples 38 | displays max 412 | summons max 20 | bolts max 11 | attacks seen 67 ['call_vexes', 'star_bolts']
+stats {"ok": true, "mobs": 5, "states": {"chase": 3, "attack": 2}, "props": 0, "effects": 0, "capped-effects": 0, "attacks": 2, "ranged": 1, "capped-ranged": 0, "summons": 10, "capped-summons": 20, "sounds": 1564, "capped-sounds": 0, "particles": 35897, "capped-particles": 0, "trails": 1, "bars": 5, "bar-viewers": 80, "nametags": 0, "trackers": 6, "displays": 197, "task-us": {"max": 17065.4, "p95": 13816.4, "p50": 4929.0, "avg": 4720.59}, "tick": 31379}
+IE {"ok":true,"removed":"3a17773e"}
+IE {"ok":true,"removed":"ccf37c3b"}
+IE {"ok":true,"removed":"35bce04f"}
+IE {"ok":true,"removed":"b68def69"}
+IE {"ok":true,"removed":"fe8e4d96"}

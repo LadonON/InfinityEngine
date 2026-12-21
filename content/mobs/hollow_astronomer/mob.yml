@@ -1,0 +1,132 @@
+schema-version: 1
+# Hollow Astronomer: the milestone 8 checkpoint mob. Numbers come from brief.yml (the user, 2026-12-20)
+# unless the comment says "chosen": those the brief left open.
+id: hollow_astronomer
+base: HUSK                    # chosen; hidden and shrunk to nothing, because players hit the model's own bones
+model: hollow_astronomer
+sight-trace: false            # keep big models visible
+
+display-name: "Hollow Astronomer"
+bar: { range: 48, colours: { 1: "#3fb8c9" } }   # the approved art, for everyone in range
+
+stats: { health: 200, armor: 4, knockback-resistance: 0.8 }   # knockback resistance chosen
+hitbox:
+  mode: bones
+  width: 1.4                  # the robe, for walls
+  height: 4.2                 # feet to the top of the hood
+  parts:                      # box_*: invisible bones that follow the arms and staff without turning (decisions.md)
+    box_head: { damage: 1.5 }
+    box_staff_a: { damage: 0 }
+    box_staff_b: { damage: 0 }
+    box_staff_c: { damage: 0 }
+    box_staff_d: { damage: 0 }
+    box_staff_e: { damage: 0 }
+    box_ring_right: { damage: 0 }
+    box_ring_left: { damage: 0 }
+walk-speed: 3                 # it floats, so there is no stride to match
+
+hidden: [star_lit]            # the casts swap the dim star for the lit, animated one
+
+ai:
+  aggro-range: 24
+  leash-range: 48
+  turn-speed: 180
+  recover: 0.8
+  death-animation: death
+  corpse: 4                   # chosen: the 2.6 s collapse plus a moment on the ground
+  move: { mode: hover, height: 3 }
+  keep-distance: { range: [8, 14] }
+
+animations:
+  idle: loop
+  walk: loop
+  cast_bolt: once
+  cast_summon: once
+  staff_sweep: once
+  hurt: once
+  death: hold
+
+# Vanilla sounds throughout (brief, point 9).
+sounds:
+  idle:
+    - { at: 0.2, sound: block.amethyst_block.resonate, volume: 0.5, pitch: 0.6, bone: star_dim }
+    - { at: 2.0, sound: entity.breeze.idle_air, volume: 0.4, pitch: 0.5 }
+  walk:
+    - { at: 0.1, sound: entity.phantom.flap, volume: 0.4, pitch: 0.6 }
+    - { at: 1.3, sound: entity.phantom.flap, volume: 0.4, pitch: 0.7 }
+  hurt:
+    - { at: 0, sound: entity.skeleton.hurt, volume: 1, pitch: 0.6, bone: head }
+  death:
+    - { at: 0, sound: entity.wither_skeleton.death, volume: 1.2, pitch: 0.5, bone: head }
+    - { at: 0.62, sound: block.beacon.deactivate, volume: 1.2, pitch: 1.2, bone: star_dim }
+    - { at: 1.45, sound: block.bone_block.fall, volume: 1.2, pitch: 0.7, bone: staff }
+
+projectiles:
+  star_bolt:
+    model: star_bolt
+    animation: fly
+    particles: { particle: dust, color: "#7ff0ee", size: 0.8, count: 1, spread: 0.1, every: 0.1 }
+    path: homing
+    speed: 12                 # chosen
+    turn: 130                 # chosen: a sharp sidestep beats it
+    life: 3                   # chosen; 36 blocks, past the 24-block range
+    radius: 0.4               # chosen: the model is 0.56 blocks across
+    damage: 6
+    on-hit:
+      - { potion: slowness, seconds: 2, level: 2 }
+      - { sound: block.amethyst_cluster.break, pitch: 0.8 }
+      - { particle: end_rod, count: 8, spread: 0.3, speed: 0.05 }
+    on-block: stop
+
+attacks:
+  star_bolts:
+    animation: cast_bolt
+    range: [6, 24]
+    cooldown: 4
+    weight: 3                 # chosen
+    lock-facing-at: 2.2
+    timeline:
+      - { at: 0.4, show: star_lit }                  # 0.7 s of warning before the first bolt
+      - { at: 0.4, hide: star_dim }
+      - { at: 0.4, sound: block.beacon.power_select, volume: 1.5, pitch: 1.6, bone: star_lit }
+      - { at: 0.4, particle: dust, color: "#7ff0ee", size: 0.9, count: 1, spread: 0.35, bone: star_lit, trail: 1.8 }
+      # One at a time, to land 0.5 s or more apart: a hurt player is immune for 0.5 s, so three landing together would do the damage of one.
+      - { at: 1.1, projectile: star_bolt, bone: star_lit, aim: target }
+      - { at: 1.1, sound: entity.breeze.shoot, volume: 1.5, pitch: 1.2, bone: star_lit }
+      - { at: 1.8, projectile: star_bolt, bone: star_lit, aim: target }
+      - { at: 1.8, sound: entity.breeze.shoot, volume: 1.5, pitch: 1.35, bone: star_lit }
+      - { at: 2.2, projectile: star_bolt, bone: star_lit, aim: target }
+      - { at: 2.2, sound: entity.breeze.shoot, volume: 1.5, pitch: 1.5, bone: star_lit }
+  staff_sweep:
+    animation: staff_sweep
+    range: [0, 5]
+    cooldown: 5
+    weight: 4                 # chosen
+    lock-facing-at: 0.6
+    rise: [[0, 0], [0.35, 0.3], [0.68, -3], [0.95, -3], [1.8, 0]]   # dives from its hover so the staff passes at head height
+    motion: [[0.5, 0], [0.8, 1.5], [1.8, 1.5]]                      # and lunges: the staff alone reaches 3 blocks
+    timeline:
+      - { at: 0.1, sound: entity.breeze.inhale, volume: 1.2, pitch: 0.7 }                # the 0.6 s wind-up
+      - { at: [0.65, 0.85], damage: 8, shape: arc, radius: 3.6, angle: 200, height: 2.5, on-hit: [ { knockback: 1.2 }, { sound: entity.player.attack.knockback } ] }
+      - { at: 0.66, sound: entity.player.attack.sweep, volume: 1.5, pitch: 0.6, bone: star_dim }
+      - { at: 0.62, particle: end_rod, count: 1, spread: 0.05, bone: star_dim, trail: 0.28 }
+  call_vexes:
+    animation: cast_summon
+    range: [0, 24]
+    cooldown: 25
+    weight: 4                 # chosen
+    timeline:
+      - { at: 0.7, show: star_lit }
+      - { at: 0.7, hide: star_dim }
+      - { at: 0.7, sound: entity.evoker.prepare_summon, volume: 1.5, pitch: 0.8, bone: star_lit }
+      - { at: 0.7, particle: dust, color: "#2fc6d2", size: 1.2, count: 1, spread: 0.6, bone: star_lit, trail: 1.5 }
+      - { at: 2.2, summon: "minecraft:vex", count: 2, limit: 4, ring: 2.5 }
+      - { at: 2.2, sound: entity.evoker.cast_spell, volume: 1.5, pitch: 0.8, bone: star_lit }
+      - { at: 2.2, particle: end_rod, count: 20, spread: 0.5, speed: 0.1, bone: star_lit }
+      - { at: 2.7, hide: star_lit }
+      - { at: 2.7, show: star_dim }
+
+reactions:
+  hurt: { animation: hurt, cooldown: 1.5 }   # cooldown chosen
+
+phases: []

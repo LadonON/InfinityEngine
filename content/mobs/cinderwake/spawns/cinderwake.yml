@@ -1,0 +1,9 @@
+# Cinderwake arena spawn file: 32 x 32 floor at x/z 5184..5215, y = 150, one alive, back 30 s after death.
+# The arena was checked as empty air before building.
+mob: cinderwake
+where: { world: world, point: [5200.5, 150, 5200.5], yaw: 180 }
+when: { player-enters: arena }
+count: 1
+limit: 1
+respawn: 30
+arena: [[5184, 150, 5184], [5216, 166, 5216]]

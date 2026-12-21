@@ -1,0 +1,22 @@
+name: infinityengine
+version: '${version}'
+main: dev.infinityengine.InfinityEngine
+api-version: '26.3'
+description: Spawns, places and animates complex mobs, effects and props built from Blockbench files.
+depend: [BetterModel]
+commands:
+  ie:
+    description: Infinity Engine. Every reply is one line of JSON starting with IE.
+    usage: /ie <list|info|spawn|place|move|remove|play|pose|attack|phase|break|kill|debug|hits|sounds|spawns|fx|cam|stats|validate|refresh>
+    permission: infinityengine.admin
+  arena:
+    description: Open the Cinderwake Arena menu.
+    usage: /arena [menu]
+    permission: infinityengine.arena
+permissions:
+  infinityengine.admin:
+    description: Use every /ie command.
+    default: op
+  infinityengine.arena:
+    description: Open the Cinderwake Arena menu.
+    default: true

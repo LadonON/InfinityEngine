@@ -1,0 +1,8 @@
+bots at [-1.5, 120.0, -14.5]
+no mobs p50 0.0057
+5 fighting, on the terrain by the bots       p50   0.30 ms  p95  14.88  mobs 5 vexes 10 states {'attack': 2, 'chase': 3}
+5 standing still (no AI), same place         p50   0.06 ms  p95   0.67  mobs 5 vexes 0 states {'idle': 5}
+1 fighting, same place                       p50   0.11 ms  p95   8.53  mobs 1 vexes 2 states {'chase': 1}
+5 fighting, vexes removed at once            p50   6.04 ms  p95  15.43  mobs 5 vexes 0 states {'chase': 5}
+5 fighting, flat open arena                  p50   1.97 ms  p95  15.39  mobs 5 vexes 10 states {'recover': 2, 'chase': 3}
+5 standing still, flat open arena            p50   0.07 ms  p95   0.99  mobs 5 vexes 0 states {'idle': 5}

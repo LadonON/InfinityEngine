@@ -1,0 +1,47 @@
+schema-version: 1
+# Drafted by mobtool draft from content/mobs/blightbone_hound/models/ (no cue file), filled in from decisions.md.
+id: blightbone_hound
+base: RAVAGER                 # long, low four-legged body; decisions.md 2026-12-16
+model: blightbone_hound
+sight-trace: false            # keep big models visible
+
+stats: { health: 160, armor: 8, knockback-resistance: 0.9 }   # user's "mini-boss" preset, decisions.md
+hitbox: { width: 3.1, height: 3.75 }   # torso height (top of the back); model spans 3.12 x 4.34 x 8.27 blocks
+walk-speed: 1.07             # planted paw moves 0.86 px a tick in `walk` (measured from the keyframes)
+
+ai:
+  aggro-range: 24     # schema default
+  leash-range: 48     # schema default
+  turn-speed: 180     # schema default
+  recover: 0.8        # schema default
+  corpse: 3           # schema default; the model has no death animation, so it dies without one
+
+animations:                    # overrides the loop flags in the file
+  idle:                loop  # 4 s, from the file
+  walk:                loop  # 1.2 s, from the file
+
+effects: {}
+
+# Sounds (Doc.md 8.1). PLACEHOLDER vanilla sounds until the user picks or supplies real ones.
+# Footsteps land when each paw lands in `walk` (mobtool stride: 0.29, 0.59, 0.89, 1.19 s).
+sounds:
+  walk:
+    - { at: 0.3, sound: entity.ravager.step, volume: 0.5, pitch: 1.3, bone: left_front_paw }
+    - { at: 0.6, sound: entity.ravager.step, volume: 0.5, pitch: 1.3, bone: left_hind_paw }
+    - { at: 0.9, sound: entity.ravager.step, volume: 0.5, pitch: 1.3, bone: right_front_paw }
+    - { at: 1.2, sound: entity.ravager.step, volume: 0.5, pitch: 1.3, bone: right_hind_paw }   # 1.19 s: the loop's first tick
+
+attacks:
+  # PLACEHOLDER (user, 2026-12-16): the model has no attack animation, so the bite plays `idle`
+  # and lands on the idle's first jaw snap. Replace with a real `bite` when the model has one.
+  bite:
+    animation: idle   # 4 s
+    range: [0, 4]
+    cooldown: 2.5
+    lock-facing-at: 1.6
+    timeline:
+      # Jaw snaps open 1.76-1.92 s (peak 1.84 s). The jaw tip sits 3.6 blocks ahead, 1.7 up.
+      - { at: [1.76, 1.92], damage: 9, shape: circle, radius: 1.5, offset: [3.3, 0, 0] }
+      - { at: 1.84, sound: entity.ravager.attack, bone: jaw }   # PLACEHOLDER; the jaw peaks at 1.84 s
+
+phases: []

@@ -1,0 +1,52 @@
+# Infinity Engine settings. Restart the server after changing them (never /reload).
+
+# Where mob folders live, relative to this plugin's folder. Each mob is <folder>/<id>/mob.yml.
+mobs-folder: mobs
+
+# Where the Cinderwake Arena menu (/arena menu) sends a player.
+arena-menu:
+  world: world
+  x: 5200.5
+  y: 150.0
+  z: 5188.5
+  yaw: 0
+
+# Players farther than this many blocks from a mob still see its model, holding its last pose, but get
+# no animation packets until they come closer. A boss sends about 1,100 packets/s to every player who
+# can see it; at 70 blocks this cuts that to almost nothing (Doc.md 6). 0 sends animation to everyone.
+animation-range: 48
+
+# Caps so a mistaken command can't flood a world. A spawn, place or fx past its cap is refused.
+limits:
+  mobs-per-world: 20
+  props-per-world: 200
+  effects-per-world: 60
+  # Displays one mob may show at once: its own models plus its effects (Doc.md 6). An effect over the cap
+  # ends that mob's smaller effects to make room, or is skipped if only bigger ones are on screen.
+  # Vaelen's phase change needs about 350 (both phase models and the 253-part transition effect).
+  # 0 turns the cap off.
+  displays-per-mob: 360
+  # Hitbox bones one model may have when its mob uses hitbox.mode: bones (Doc.md 8.10). Each is two entities sent
+  # to every player near the mob, moving with its animation. A mob over the cap doesn't load. 0 turns the cap off.
+  hitboxes-per-mob: 32
+  # Sounds played in one server tick, across all mobs and effects. Each is one packet to every player
+  # within 16 blocks (16 x volume above 1). Five Vaelens fighting play about 10 in their busiest tick;
+  # past the cap a sound is skipped and counted in /ie stats. 0 turns the cap off.
+  sounds-per-tick: 32
+  # Particles one mob may spawn in a second, counting each spawn's count. Every spawn is one packet to
+  # every player within animation-range; a trail spawns 4 a tick. Past the cap a spawn is skipped and
+  # counted in /ie stats. 0 turns the cap off.
+  particles-per-mob-per-second: 400
+  # Projectiles, ground waves, strikes and beams out at once (Doc.md 8.5): per mob, and per world across
+  # all mobs. Each one is moved and checked every tick. Past a cap the shot is skipped and counted in
+  # /ie stats. 0 turns a cap off.
+  ranged-per-mob: 12
+  ranged-per-world: 60
+  # Summoned mobs alive at once (Doc.md 8.7), vanilla ones included: per summoner, and per world across all
+  # of them. A summoned Infinity Engine mob also counts toward mobs-per-world. Past a cap the summon is
+  # skipped and counted in /ie stats. 0 turns a cap off.
+  summons-per-mob: 8
+  summons-per-world: 20
+  # Files in spawns/ to load at most (Doc.md 8.8). Each with a player-enters trigger compares every player in its
+  # world with its area four times a second. Files past the cap are left out with an error. 0 turns the cap off.
+  spawns: 200

@@ -1,0 +1,30 @@
+old jar | online 25
+no mobs        avg  0.01 ms (samples 0.01 to 0.02)  p50  0.02  p95  0.02  max  0.06  particles 0  online 25
+1 fighting     avg  1.57 ms (samples 0.37 to 2.14)  p50  0.34  p95  6.24  max 12.11  particles 1273  online 25
+5 fighting     avg  3.39 ms (samples 1.91 to 4.33)  p50  2.37  p95  8.02  max 16.50  particles 9641  online 25
+5 without AI   avg  0.14 ms (samples 0.13 to 0.15)  p50  0.10  p95  0.57  max  1.44  particles 0  online 25
+new jar | online 25
+no mobs        avg  0.05 ms (samples 0.05 to 0.06)  p50  0.04  p95  0.10  max  1.44  particles 0  online 25
+1 fighting     avg  0.80 ms (samples 0.55 to 1.12)  p50  0.46  p95  2.49  max 17.50  particles 1220  online 25
+5 fighting     avg  1.51 ms (samples 1.12 to 1.67)  p50  1.33  p95  3.27  max 12.83  particles 9665  online 25
+5 without AI   avg  0.14 ms (samples 0.13 to 0.15)  p50  0.09  p95  0.53  max  0.95  particles 0  online 25
+new jar, particles queued too | online 25
+no mobs        avg  0.04 ms (samples 0.04 to 0.05)  p50  0.04  p95  0.06  max  0.70  particles 0  online 25
+1 fighting     avg  0.80 ms (samples 0.56 to 1.32)  p50  0.35  p95  2.98  max 20.63  particles 1248  online 25
+5 fighting     avg  1.52 ms (samples 0.82 to 2.42)  p50  0.54  p95  6.44  max 59.49  particles 9728  online 25
+5 without AI   avg  0.13 ms (samples 0.12 to 0.14)  p50  0.09  p95  0.56  max  1.16  particles 0  online 25
+new jar, particles and sounds queued | online 25
+no mobs        avg  0.05 ms (samples 0.03 to 0.09)  p50  0.04  p95  0.06  max  0.68  particles 0  online 25
+1 fighting     avg  0.87 ms (samples 0.62 to 1.14)  p50  0.30  p95  3.76  max 31.11  particles 1261  online 25
+5 fighting     avg  1.44 ms (samples 1.06 to 2.11)  p50  0.28  p95  7.04  max 52.90  particles 9199  online 25
+5 without AI   avg  0.11 ms (samples 0.09 to 0.14)  p50  0.09  p95  0.16  max  5.56  particles 0  online 25
+final jar: all sends queued, sender polls | online 25
+no mobs        avg  0.06 ms (samples 0.03 to 0.11)  p50  0.04  p95  0.07  max  4.50  particles 0  online 25
+1 fighting     avg  0.62 ms (samples 0.44 to 0.81)  p50  0.35  p95  1.67  max 23.74  particles 1280  online 25
+5 fighting     avg  0.87 ms (samples 0.47 to 1.53)  p50  0.25  p95  3.37  max 17.68  particles 9352  online 25
+5 without AI   avg  0.14 ms (samples 0.12 to 0.17)  p50  0.10  p95  0.26  max  4.04  particles 0  online 25
+final jar after tidying, run 2 | online 26
+no mobs        avg  0.01 ms (samples 0.01 to 0.02)  p50  0.01  p95  0.01  max  0.81  particles 0  online 26
+1 fighting     avg  0.11 ms (samples 0.07 to 0.17)  p50  0.06  p95  0.38  max  3.95  particles 1272  online 26
+5 fighting     avg  0.30 ms (samples 0.18 to 0.44)  p50  0.12  p95  0.78  max 14.67  particles 9550  online 26
+5 without AI   avg  0.06 ms (samples 0.05 to 0.09)  p50  0.05  p95  0.13  max  1.63  particles 0  online 26
