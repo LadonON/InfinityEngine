@@ -64,6 +64,8 @@ Never present work as finished if it's unverified, un-humanized or un-indexed. I
 
 ## Quality gates
 
+For a release, run `infinity bundle` and verify its matching JAR and pack ZIP on a clean Paper server with the pinned BetterModel version. Test first startup and upgrades before tagging the bundle.
+
 A change is done only when all of these pass:
 
 - **Build:** compiles with no warnings that matter.

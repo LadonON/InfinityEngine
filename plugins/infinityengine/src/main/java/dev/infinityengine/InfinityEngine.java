@@ -2,6 +2,8 @@ package dev.infinityengine;
 
 import dev.infinityengine.attack.AttackRunner;
 import dev.infinityengine.attack.WorldProbe;
+import dev.infinityengine.bundle.Bundle;
+import dev.infinityengine.bundle.PackHost;
 import dev.infinityengine.command.IeCommand;
 import dev.infinityengine.define.DefinitionRegistry;
 import dev.infinityengine.engine.BetterModelEngine;
@@ -22,11 +24,13 @@ import dev.infinityengine.spawn.SpawnStore;
 import dev.infinityengine.spawn.Spawns;
 import dev.infinityengine.ui.ArenaMenu;
 import dev.infinityengine.ui.MobHud;
+import java.io.IOException;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.logging.Level;
+import kr.toxicity.model.api.BetterModel;
 import org.bukkit.command.PluginCommand;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.bukkit.scheduler.BukkitTask;
@@ -50,9 +54,36 @@ public class InfinityEngine extends JavaPlugin {
     private long tick;
     private final TickTimer timer = new TickTimer();
     private final StepClock clock = new StepClock(System::nanoTime);
+    private Bundle bundle;
+    private boolean bundleFailed;
+    private PackHost packHost;
+    private boolean packHostStopping;
+
+    @Override
+    public void onLoad() {
+        try {
+            bundle = Bundle.read(this);
+            if (bundle == null) return;
+            bundle.install(this, getServer().getPluginManager().getPlugin("BetterModel"));
+        } catch (IOException | RuntimeException e) {
+            bundleFailed = true;
+            getLogger().log(Level.SEVERE, "Could not install the InfinityEngine bundle", e);
+        }
+    }
 
     @Override
     public void onEnable() {
+        if (bundleFailed) {
+            getServer().getPluginManager().disablePlugin(this);
+            return;
+        }
+        if (bundle != null && (!"bettermodel".equals(BetterModel.config().namespace())
+                || BetterModel.config().pack().useObfuscation())) {
+            getLogger().severe("The bundled pack requires BetterModel namespace: bettermodel and pack.use-obfuscation: false. "
+                    + "Change BetterModel/config.yml and restart.");
+            getServer().getPluginManager().disablePlugin(this);
+            return;
+        }
         saveDefaultConfig();
         engine = new BetterModelEngine(this, VIEW_RANGE, getConfig().getDouble("animation-range", 48));
         definitions = new DefinitionRegistry(mobsFolder(), engine, getConfig().getInt("limits.hitboxes-per-mob", 32));
@@ -98,6 +129,50 @@ public class InfinityEngine extends JavaPlugin {
         ticker = getServer().getScheduler().runTaskTimer(this, this::tickAll, 1, 1);
         // Wait for the first tick: BetterModel finishes loading models while the server starts.
         getServer().getScheduler().runTask(this, () -> refresh(null));
+        startPackHosting();
+    }
+
+    private void startPackHosting() {
+        var settings = getConfig().getConfigurationSection("resource-pack-host");
+        if (settings == null || !settings.getBoolean("enabled")) return;
+        if (bundle == null) {
+            getLogger().warning("Resource pack hosting needs a bundled plugin and its matching ZIP.");
+            return;
+        }
+        var options = new PackHost.Settings(settings.getString("bind-address", "127.0.0.1"),
+                settings.getInt("port", 8766), settings.getString("public-url", "http://127.0.0.1:8766/pack.zip"),
+                settings.getInt("max-downloads", 4), settings.getBoolean("required"));
+        Path dataFolder = getDataFolder().toPath();
+        getServer().getScheduler().runTaskAsynchronously(this, () -> {
+            try {
+                attachPackHost(PackHost.start(dataFolder, bundle, options), options.publicUrl());
+            } catch (IOException | RuntimeException e) {
+                getLogger().log(Level.SEVERE, "Could not serve the bundled resource pack", e);
+            }
+        });
+    }
+
+    private synchronized void attachPackHost(PackHost host, String url) {
+        if (packHostStopping) {
+            host.close();
+            return;
+        }
+        try {
+            getServer().getScheduler().runTask(this, () -> {
+                getServer().getPluginManager().registerEvents(host, this);
+                getServer().getOnlinePlayers().forEach(host::offer);
+                getLogger().info("Serving the bundled resource pack at " + url);
+            });
+            packHost = host;
+        } catch (RuntimeException e) {
+            host.close();
+            throw e;
+        }
+    }
+
+    private synchronized void stopPackHosting() {
+        packHostStopping = true;
+        if (packHost != null) packHost.close();
     }
 
     private Path mobsFolder() {
@@ -172,6 +247,7 @@ public class InfinityEngine extends JavaPlugin {
 
     @Override
     public void onDisable() {
+        stopPackHosting();
         if (ticker != null) {
             ticker.cancel();
         }

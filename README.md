@@ -1,5 +1,7 @@
 # InfinityEngine development setup
 
+For an existing Paper server, start with [the bundle installation guide](docs/install-bundle.md). The instructions below are for the development workspace.
+
 Open a terminal in the folder containing `mcflow.toml`. Use Python 3.12 or newer with Pillow and NumPy installed. Put mcflow and ffmpeg on PATH. The Minecraft tests need Java 25 or newer and Paper 26.3. See [AGENTS.md](AGENTS.md) for server setup and the shared-server rules.
 
 ```sh
@@ -35,3 +37,7 @@ python -m unittest discover -s modules/core/tools/infinity/tests
 ```
 
 After changing module skills or agents, run `infinity modules link` and reopen the coding session. See [the V2 milestones](DocV2.md#5-milestones) for the development plan.
+
+## Build a bundle
+
+Run `infinity bundle` from the workspace. It builds the plugin, then writes the JAR, matching pack ZIP, and `SHA256SUMS` to `build/bundle/`. Use `--jar <path>` to assemble an already built Gradle JAR. `bundle.json` lists the included content and the pinned BetterModel version.

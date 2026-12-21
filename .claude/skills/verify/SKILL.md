@@ -46,3 +46,5 @@ A change is done only when every applicable step passes. Run them in order: a fa
 For each step: passed, failed (with the defect), or not run (with why). Include tick times (idle, under load, against the baseline), the memory gate's table, and the screenshots. Don't call anything done that has a failed or skipped step without saying so.
 
 The quick re-verify after humanizing (pipeline step 6) is steps 1, 3 and one in-game check from step 4.
+
+For a release, run the checks against the matching JAR and ZIP from `infinity bundle` on a clean server. Check the first startup and an upgrade with an edited config. Test the exact ZIP served by each supported hosting method.

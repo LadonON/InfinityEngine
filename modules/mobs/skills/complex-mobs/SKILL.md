@@ -66,6 +66,8 @@ Two tools are involved, so do all five steps every time a model changes:
 2. `infinity mobtool pack`. It fails if any element is outside -16..32, which mcflow's gate doesn't check.
 3. `gate_resource_pack mobs` must pass.
 4. `resourcepack_build_and_serve mobs` (this restarts the server).
+
+For release, list the approved mobs, models, and spawns in `bundle.json` and build with `infinity bundle`. Test the JAR and matching ZIP on a fresh Paper server before shipping.
 5. `client_join`, then look.
 
 Only `mob.yml` changed? `sync` then `/ie refresh` is enough (no pack rebuild); refresh reloads the bone paths too. `/ie refresh` replies when the reload is done; a `/ie validate` sent before then sees the old definitions.

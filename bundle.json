@@ -1,0 +1,22 @@
+{
+  "bettermodel": "3.8.0",
+  "pack_format": 97,
+  "mobs": {
+    "vaelen": [
+      "vaelen_phase1",
+      "vaelen_phase2",
+      "vaelen_vfx_dash",
+      "vaelen_vfx_hit",
+      "vaelen_vfx_shockwave",
+      "vaelen_vfx_slam",
+      "vaelen_vfx_swing_sweep",
+      "vaelen_vfx_swing_toll",
+      "vaelen_vfx_swing_twin",
+      "vaelen_vfx_transition"
+    ],
+    "blightbone_hound": ["blightbone_hound"],
+    "cinderwake": ["cinderwake_phase1", "cinderwake_phase2"]
+  },
+  "spawns": ["cinderwake"],
+  "features": ["arena-menu"]
+}
