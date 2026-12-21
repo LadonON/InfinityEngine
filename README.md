@@ -24,15 +24,15 @@ InfinityEngine includes Vaelen, Blightbone Hound, Cinderwake, and the Cinderwake
 Install Node.js 18+ and Python 3.12+. Run this from the directory where you want your workspace.
 
 ```sh
-npx --yes --package=https://codeload.github.com/LadonON/InfinityEngine/tar.gz/refs/heads/main infinityengine-setup
+npx --yes --package=https://codeload.github.com/LadonON/InfinityEngine/tar.gz/03c673e4e18fcce896b09c0d06237837e8bf9bfa infinityengine-setup
 ```
 
-The setup wizard asks for your project name and primary coding agent. It copies the workspace from the archive, installs mcflow and the indexing tools into a project-local Python environment, and shows the remaining steps. Git is optional for setup.
+The command downloads a pinned workspace archive. The wizard asks for your project name and primary coding agent, installs mcflow and the indexing tools, and shows the remaining Paper and Minecraft setup steps. Setup does not require Git.
 
 For unattended setup, pass the project name, agent, and an optional destination.
 
 ```sh
-npx --yes --package=https://codeload.github.com/LadonON/InfinityEngine/tar.gz/refs/heads/main infinityengine-setup --name "My Minecraft Project" --target claude --dir my-minecraft-project
+npx --yes --package=https://codeload.github.com/LadonON/InfinityEngine/tar.gz/03c673e4e18fcce896b09c0d06237837e8bf9bfa infinityengine-setup --name "My Minecraft Project" --target claude --dir my-minecraft-project
 ```
 
 Targets are `codex`, `claude`, `other` (CLI only), and `both`. The project name becomes the folder name unless you pass `--dir`. Run setup inside an existing InfinityEngine workspace to reuse it.
@@ -45,7 +45,7 @@ cd InfinityEngine
 infinity doctor
 ```
 
-On Windows PowerShell, use `cd InfinityEngine` and `.\.venv\Scripts\Activate.ps1` before `infinity doctor`. Substitute your chosen folder if you used `--dir`.
+In PowerShell, use `.\.venv\Scripts\Activate.ps1` to activate the environment. Replace `InfinityEngine` with your workspace folder if you chose a different name.
 
 Development also needs Java 25+, ffmpeg, and the separate 3Dixel skill for mob art. The installer leaves Paper and Minecraft to you. See the [development guide](docs/development.md) for manual setup and the Minecraft EULA steps.
 
