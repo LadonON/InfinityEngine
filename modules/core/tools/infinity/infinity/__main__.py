@@ -3,6 +3,7 @@
     infinity modules [list | check | link [--skill name=folder]]
     infinity kb <list | validate | push | pull> ...     every module's knowledge
     infinity task <new | start | report | fail | check | approve | withdraw | show | trap | postmortem> ...
+    infinity bundle [--jar JAR] [--out FOLDER]       build the plugin and its matching resource pack
     infinity doctor, infinity update                    mcflow's, plus the modules
     infinity <tool> ...                                 a module's tool, such as mobtool
     infinity <anything else> ...                        passed to mcflow
@@ -180,6 +181,10 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     command, rest = args[0], args[1:]
     try:
+        if command == "bundle":
+            from . import bundle
+
+            return bundle.command(find_root(Path.cwd()), rest)
         if shutil.which("mcflow") is None:
             raise InfinityError("mcflow isn't on PATH: pipx install git+https://github.com/LadonON/mcflow.git@v0.1.0")
         if command not in ("kb", "update", "modules", "task", "doctor"):

@@ -1,0 +1,79 @@
+name: Build and release bundle
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: "25"
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Install Python dependencies and mcflow
+        run: python -m pip install Pillow numpy 'git+https://github.com/LadonON/mcflow.git@v0.1.0'
+      - name: Build the plugin and run Java tests
+        working-directory: plugins/infinityengine
+        run: bash gradlew --no-daemon --console=plain build
+      - name: Run installer and mobtool tests
+        run: |
+          python -m unittest discover -s modules/core/tools/infinity/tests
+          PYTHONPATH=modules/mobs/tools/mobtool python -m unittest discover -s modules/mobs/tools/mobtool/tests
+      - name: Assemble the plugin and resource pack
+        env:
+          PYTHONPATH: modules/core/tools/infinity
+        run: |
+          set -- plugins/infinityengine/build/libs/infinityengine-*.jar
+          test "$#" -eq 1
+          python -m infinity bundle --jar "$1"
+          cd build/bundle
+          sha256sum --check SHA256SUMS
+          if [[ "$GITHUB_REF_TYPE" == tag ]]; then
+            version="${GITHUB_REF_NAME#v}"
+            test -f "infinityengine-${version}.jar"
+            test -f "infinityengine-${version}-pack.zip"
+          fi
+      - name: Upload matching artifacts
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: infinityengine-bundle
+          path: |
+            build/bundle/*.jar
+            build/bundle/*.zip
+            build/bundle/SHA256SUMS
+          if-no-files-found: error
+
+  draft-release:
+    if: github.event_name == 'push' && github.ref_type == 'tag'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: infinityengine-bundle
+          path: bundle
+      - name: Create draft release
+        working-directory: bundle
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sha256sum --check SHA256SUMS
+          version="${GITHUB_REF_NAME#v}"
+          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag --draft \
+            --title "InfinityEngine $version" --generate-notes \
+            --notes "[Installation, upgrades and rollback](https://github.com/$GITHUB_REPOSITORY/blob/$GITHUB_REF_NAME/docs/install-bundle.md)" \
+            "infinityengine-${version}.jar" "infinityengine-${version}-pack.zip" SHA256SUMS

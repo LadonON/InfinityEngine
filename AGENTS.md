@@ -53,6 +53,8 @@ Don't skip, merge or reorder steps. Never present work as finished if it's unver
 
 ## Quality gates
 
+For a release, run `infinity bundle` and verify its matching JAR and pack ZIP on a clean Paper server with the pinned BetterModel version. Test first startup and upgrades before tagging the bundle.
+
 Build clean · MockBukkit tests · no blocking work on the main thread and no Bukkit API calls off it · no exceptions at runtime · no tick-time regression under a bot swarm · no leaked listeners, tasks or per-player data · resource pack valid for this version's pack format, with every referenced asset present and valid font providers.
 
 ## Never send the user's data anywhere

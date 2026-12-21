@@ -3,6 +3,15 @@
 # Where mob folders live, relative to this plugin's folder. Each mob is <folder>/<id>/mob.yml.
 mobs-folder: mobs
 
+# Put the ZIP from the same bundle in this plugin's folder before enabling local hosting.
+resource-pack-host:
+  enabled: false
+  bind-address: 127.0.0.1
+  port: 8766
+  public-url: http://127.0.0.1:8766/pack.zip
+  max-downloads: 4
+  required: false
+
 # Where the Cinderwake Arena menu (/arena menu) sends a player.
 arena-menu:
   world: world

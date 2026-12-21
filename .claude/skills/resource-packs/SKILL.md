@@ -14,6 +14,8 @@ Resource-pack formats change in almost every Minecraft release. **Never rely on 
 
 ## Pack format
 
+For releases, install the ZIP made by `infinity bundle` with the JAR made in the same build. Use the SHA-1 in the bundle manifest for an externally hosted ZIP.
+
 - **Don't hardcode it.** The right value is in the server jar's `version.json` (`pack_version.resource_major`). `gate_resource_pack` reads it from there and reports the expected value. Proven: 26.3 → **97**.
 - From 1.21.9 onward, pack.mcmeta uses `min_format`/`max_format`; older versions use a single `pack_format` (and optionally `supported_formats`). Research the exact form for older targets.
 

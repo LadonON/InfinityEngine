@@ -24,6 +24,8 @@ plugins/<name>/
 
 ## Gradle
 
+Use `infinity bundle` for release artifacts. The bundle adds the approved content and matching pack manifest to the Gradle JAR.
+
 ```groovy
 plugins { id 'java' }
 repositories {
