@@ -1,29 +1,67 @@
-# InfinityEngine
+<div align="center">
+  <img src="docs/assets/infinityengine-mark.svg" width="112" alt="InfinityEngine portal logo">
+  <h1>InfinityEngine</h1>
+  <p>Build custom Minecraft experiences with animated mobs, resource packs, and Paper plugins.</p>
+  <p>
+    <a href="https://github.com/LadonON/InfinityEngine/actions/workflows/bundle.yml"><img src="https://github.com/LadonON/InfinityEngine/actions/workflows/bundle.yml/badge.svg" alt="Build and release bundle"></a>
+    <a href="https://github.com/LadonON/InfinityEngine/releases"><img src="https://img.shields.io/github/v/release/LadonON/InfinityEngine" alt="Latest release"></a>
+    <a href="LICENSE"><img src="https://img.shields.io/github/license/LadonON/InfinityEngine" alt="MIT license"></a>
+    <img src="https://img.shields.io/badge/Paper-26.3-4696D5" alt="Paper 26.3">
+    <img src="https://img.shields.io/badge/Java-25%2B-ED8B00" alt="Java 25 or newer">
+  </p>
+  <p>
+    <a href="#quick-start">Quick start</a> ·
+    <a href="#install-on-a-server">Server install</a> ·
+    <a href="docs/development.md">Development guide</a> ·
+    <a href="docs/install-bundle.md">Bundle guide</a>
+  </p>
+</div>
 
-Build custom Minecraft experiences with Paper plugins, resource packs, animated mobs, and arena menus. The included bundle provides Vaelen, Blightbone Hound, Cinderwake, and the Cinderwake Arena menu.
+InfinityEngine includes Vaelen, Blightbone Hound, Cinderwake, and the Cinderwake Arena menu. Create your own mobs with Blockbench models and YAML definitions, then build a matching plugin and resource pack.
+
+## Quick start
+
+Install Node.js 18+, Git, and Python 3.12+. Run this from the directory where you want the workspace.
+
+```sh
+npx --yes github:LadonON/InfinityEngine
+```
+
+The installer clones the project into `InfinityEngine`, creates a Python virtual environment, installs mcflow and the indexing tools, and configures Codex. Choose another coding tool or folder with the options below.
+
+```sh
+npx --yes github:LadonON/InfinityEngine --target claude --dir MyMinecraftProject
+```
+
+Targets are `codex` (default), `claude`, `other`, and `both`. An existing InfinityEngine workspace at the destination is reused. Other existing folders are left alone.
+
+Activate the environment before using the CLI.
+
+```sh
+cd InfinityEngine
+. .venv/bin/activate
+infinity doctor
+```
+
+On Windows PowerShell, use `cd InfinityEngine` and `.\.venv\Scripts\Activate.ps1` before `infinity doctor`. Substitute your chosen folder if you used `--dir`.
+
+Development also needs Java 25+, ffmpeg, and the separate 3Dixel skill for mob art. The installer leaves Paper and Minecraft to you. See the [development guide](docs/development.md) for manual setup and the Minecraft EULA steps.
+
+For in-game testing, place your Paper 26.3 JAR in `server/` and run `infinity server setup`. After accepting the [Minecraft EULA](https://aka.ms/MinecraftEULA), run `infinity server setup --accept-eula` and `infinity client install`. Launch the matching Fabric client from your Minecraft launcher.
 
 ## Install on a server
 
-Download the plugin JAR, matching pack ZIP, and `SHA256SUMS` from [Releases](https://github.com/LadonON/InfinityEngine/releases). You need Paper 26.3, Java 25 or newer, and BetterModel 3.8.0.
+Download the JAR, matching pack ZIP, and `SHA256SUMS` from [Releases](https://github.com/LadonON/InfinityEngine/releases). Install them on Paper 26.3 with Java 25+ and BetterModel 3.8.0. The [bundle guide](docs/install-bundle.md) covers pack hosting, arena coordinates, upgrades, and rollback.
 
-Follow the [bundle installation guide](docs/install-bundle.md) to configure BetterModel and pack hosting, start the server, and check the included mobs. The arena menu needs coordinates for your own world.
+## Create a mob
 
-## Create your own content
+1. Put your Blockbench models in `assets/mobs/<id>/` and configure `content/mobs/<id>/build.json`.
+2. Run `infinity mobtool build <id>` and `infinity mobtool draft <id>`. Review the generated `mob.yml`.
+3. Use `infinity mobtool sync <id>` with a local test server. After restarting it, run `infinity mobtool pack` to copy BetterModel's generated pack.
+4. Add the mob and model names to `bundle.json`, then run `infinity bundle`. The output is in `build/bundle/`.
 
-1. Clone this repository and follow the [development setup](docs/development.md). Install mcflow and choose your coding tool in the installer.
-2. Use an existing mob under `content/mobs/` as a starting point. Its `mob.yml` defines stats, animations, attacks, and phases. Its `build.json` describes how to build the model.
-3. Place original Blockbench models under `assets/mobs/<id>/` and configure `content/mobs/<id>/build.json`. Run `infinity mobtool build <id>` and `infinity mobtool draft <id>`, then review the generated mob definition. See the [mob tool guide](modules/mobs/skills/complex-mobs/mobtool.md).
-4. Follow the development guide to set up a local test server. Use `infinity mobtool sync <id>` to copy the built models and definition into it. Restart the server to let BetterModel generate its pack, then run `infinity mobtool pack` to copy that pack into the workspace.
-5. Add the mob and its model names to `bundle.json`, then run `infinity bundle`. The matching JAR and pack are written to `build/bundle/`. The bundle currently supports the `arena-menu` feature.
-
-The [development guide](docs/development.md) covers checks and coding-tool setup. [DocV2.md](DocV2.md) contains the project plan.
-
-## Requirements and limits
-
-Server operators need the versions listed above. Development also uses Python 3.12+, Pillow, NumPy, mcflow, and ffmpeg. In-game testing requires the mcflow Fabric client mod and a locally configured test server. Supply your own Paper JAR and accept the Minecraft EULA before starting that server.
-
-The project targets servers with 50 to 100 concurrent players. Check the [installation guide](docs/install-bundle.md) before deploying an upgrade.
+The [mob tool guide](modules/mobs/skills/complex-mobs/mobtool.md) explains the model settings. [DocV2.md](DocV2.md) contains the project plan.
 
 ## License
 
-Project code and original assets are available under the [MIT license](LICENSE). Third-party components retain their own licenses. See [third-party notices](THIRD_PARTY_NOTICES.md).
+Project code and original assets use the [MIT license](LICENSE). See [third-party notices](THIRD_PARTY_NOTICES.md) for other components.

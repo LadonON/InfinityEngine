@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-labelledby="title">
+  <title id="title">InfinityEngine portal</title>
+  <defs>
+    <linearGradient id="portal" x2="1" y2="1">
+      <stop stop-color="#63f3e3"/>
+      <stop offset="1" stop-color="#7062ed"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="152" height="152" rx="28" fill="#101827"/>
+  <path d="M32 49 80 22l48 27v60l-48 28-48-28z" fill="#26354c"/>
+  <path d="m32 49 48 28 48-28-48-27z" fill="#425979"/>
+  <path d="m32 49 48 28v60l-48-28z" fill="#30445e"/>
+  <path d="m80 77 48-28v60l-48 28z" fill="#1b2a40"/>
+  <path d="m44 57 36 21 36-21v43l-36 21-36-21z" fill="url(#portal)"/>
+  <path d="m52 73 28 16 28-16v22l-28 16-28-16z" fill="#17243b"/>
+  <path d="m55 87 9-5 16 9 16-9 9 5-25 15z" fill="#8cf9ef"/>
+  <path d="m68 40 12-7 12 7-12 7z" fill="#9cfff2"/>
+</svg>

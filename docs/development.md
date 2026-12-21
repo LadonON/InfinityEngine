@@ -1,6 +1,6 @@
 # InfinityEngine development setup
 
-For an existing Paper server, start with [the bundle installation guide](install-bundle.md). The instructions below are for the development workspace.
+For an existing Paper server, start with [the bundle installation guide](install-bundle.md). For automated workspace setup, use the [NPX quick start](../README.md#quick-start). The instructions below cover manual installation.
 
 Open a terminal in the folder containing `mcflow.toml`. Use Python 3.12 or newer with Pillow and NumPy installed. Put mcflow and ffmpeg on PATH. The Minecraft tests need Java 25 or newer and Paper 26.3. See [AGENTS.md](../AGENTS.md) for server setup and the shared-server rules.
 

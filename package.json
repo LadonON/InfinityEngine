@@ -1,0 +1,16 @@
+{
+  "name": "infinityengine-setup",
+  "version": "0.4.0",
+  "private": true,
+  "description": "Set up the InfinityEngine development workspace",
+  "license": "MIT",
+  "bin": {
+    "infinityengine-setup": "scripts/setup.cjs"
+  },
+  "files": [
+    "scripts/setup.cjs"
+  ],
+  "engines": {
+    "node": ">=18"
+  }
+}
