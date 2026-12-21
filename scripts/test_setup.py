@@ -1,10 +1,11 @@
 import argparse
 import os
+import subprocess
 import tempfile
 import tomllib
 import unittest
 from pathlib import Path
-from unittest.mock import patch
+from unittest.mock import MagicMock, patch
 
 import setup
 
@@ -48,6 +49,18 @@ class SetupTest(unittest.TestCase):
         self.assertIn("Activate.ps1" if os.name == "nt" else ". .venv/bin/activate", steps)
         self.assertLess(steps.index("MinecraftEULA"), steps.index("--accept-eula"))
         self.assertLess(steps.index("--accept-eula"), steps.index("client install"))
+
+    def test_install_tools_prints_configuration_warning_as_literal_text(self):
+        console = MagicMock()
+        warning = "Warning: could not link [module]"
+        with patch.object(setup.subprocess, "run", side_effect=[
+            subprocess.CompletedProcess([], 0, stdout=b""),
+            subprocess.CompletedProcess([], 0, stdout=b""),
+            subprocess.CompletedProcess([], 0, stdout=warning.encode()),
+        ]), patch.object(Path, "is_file", return_value=True):
+            setup.install_tools(console, Path("My Server"), "codex")
+
+        console.print.assert_any_call(warning, style="yellow", markup=False, highlight=False, emoji=False)
 
 
 if __name__ == "__main__":

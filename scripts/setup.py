@@ -98,7 +98,7 @@ def install_tools(console, root, target):
         if INSTALL in command:
             for line in output.splitlines():
                 if line.startswith("Warning: "):
-                    console.print(Text(line, style="yellow"))
+                    console.print(line, style="yellow", markup=False, highlight=False, emoji=False)
 
     if not python.is_file():
         run("Creating the project Python environment", [sys.executable, "-m", "venv", venv])
