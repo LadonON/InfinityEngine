@@ -24,7 +24,7 @@ InfinityEngine includes Vaelen, Blightbone Hound, Cinderwake, and the Cinderwake
 Install Node.js 18+, Git, and Python 3.12+. Run this from the directory where you want the workspace.
 
 ```sh
-npx --yes github:LadonON/InfinityEngine
+npx --yes --package=https://codeload.github.com/LadonON/InfinityEngine/tar.gz/03c673e4e18fcce896b09c0d06237837e8bf9bfa infinityengine-setup
 ```
 
 The installer clones the project into `InfinityEngine`, creates a Python virtual environment, installs mcflow and the indexing tools, and configures Codex. Choose another coding tool or folder with the options below.
