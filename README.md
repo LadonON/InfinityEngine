@@ -1,43 +1,29 @@
-# InfinityEngine development setup
+# InfinityEngine
 
-For an existing Paper server, start with [the bundle installation guide](docs/install-bundle.md). The instructions below are for the development workspace.
+Build custom Minecraft experiences with Paper plugins, resource packs, animated mobs, and arena menus. The included bundle provides Vaelen, Blightbone Hound, Cinderwake, and the Cinderwake Arena menu.
 
-Open a terminal in the folder containing `mcflow.toml`. Use Python 3.12 or newer with Pillow and NumPy installed. Put mcflow and ffmpeg on PATH. The Minecraft tests need Java 25 or newer and Paper 26.3. See [AGENTS.md](AGENTS.md) for server setup and the shared-server rules.
+## Install on a server
 
-```sh
-pipx install git+https://github.com/LadonON/mcflow.git@v0.1.0
-python -m pip install Pillow numpy
-python modules/core/tools/infinity/install.py
-```
+Download the plugin JAR, matching pack ZIP, and `SHA256SUMS` from [Releases](https://github.com/LadonON/InfinityEngine/releases). You need Paper 26.3, Java 25 or newer, and BetterModel 3.8.0.
 
-Select a number at the prompt, or append a flag to the last command.
+Follow the [bundle installation guide](docs/install-bundle.md) to configure BetterModel and pack hosting, start the server, and check the included mobs. The arena menu needs coordinates for your own world.
 
-| Choice | Flag | What the installer manages |
-|---|---|---|
-| 1. Codex | `--target codex` | Skill links in `.agents/skills` and agent definitions in `.codex/agents` |
-| 2. Claude Code | `--target claude` | Module links in `.claude/skills` and `.claude/agents` |
-| 3. Other | `--target other` | Local CLI only, including for Freebuff |
-| 4. Both | `--target both` | Codex and Claude Code in the same checkout |
+## Create your own content
 
-Every choice installs the `infinity` launcher beside mcflow. Use `--to PATH` to choose another directory on PATH. Keep the checkout in place because the launcher runs its source directly. Run the installer again to switch targets. It leaves the other tool's files in place. Unattended runs reuse `.mcflow/infinity-target` and default to both on first use. The choice controls link generation and validation. Existing client configuration files stay available.
+1. Clone this repository and follow the [development setup](docs/development.md). Install mcflow and choose your coding tool in the installer.
+2. Use an existing mob under `content/mobs/` as a starting point. Its `mob.yml` defines stats, animations, attacks, and phases. Its `build.json` describes how to build the model.
+3. Place original Blockbench models under `assets/mobs/<id>/` and configure `content/mobs/<id>/build.json`. Run `infinity mobtool build <id>` and `infinity mobtool draft <id>`, then review the generated mob definition. See the [mob tool guide](modules/mobs/skills/complex-mobs/mobtool.md).
+4. Follow the development guide to set up a local test server. Use `infinity mobtool sync <id>` to copy the built models and definition into it. Restart the server to let BetterModel generate its pack, then run `infinity mobtool pack` to copy that pack into the workspace.
+5. Add the mob and its model names to `bundle.json`, then run `infinity bundle`. The matching JAR and pack are written to `build/bundle/`. The bundle currently supports the `arena-menu` feature.
 
-Start your coding tool from this folder after installation. Codex uses [AGENTS.md](AGENTS.md) and [.codex/config.toml](.codex/config.toml) in a trusted workspace. Claude Code uses [CLAUDE.md](CLAUDE.md) and [.mcp.json](.mcp.json). Keep the shared Markdown sources in `.claude` even on Codex-only machines. No Claude login is needed for Codex.
+The [development guide](docs/development.md) covers checks and coding-tool setup. [DocV2.md](DocV2.md) contains the project plan.
 
-For Other, point the tool at AGENTS.md. Read shared skills and agents under `.claude/skills` and `.claude/agents`, plus each module's `skills` and `agents` directories. If the tool supports MCP, configure `toktoken serve` and `mcflow server mcp` from the workspace root. Otherwise run the CLI directly. The installer leaves Freebuff settings alone.
+## Requirements and limits
 
-## Check the installation
+Server operators need the versions listed above. Development also uses Python 3.12+, Pillow, NumPy, mcflow, and ffmpeg. In-game testing requires the mcflow Fabric client mod and a locally configured test server. Supply your own Paper JAR and accept the Minecraft EULA before starting that server.
 
-Run `infinity tools install` if TokToken is missing. For mob art, 3Dixel is supplied separately. Register an existing copy with `infinity modules link --skill "3dixel=PATH_TO_FOLDER"` using the directory containing SKILL.md. Codex and Claude module checks report a missing copy until it is registered.
+The project targets servers with 50 to 100 concurrent players. Check the [installation guide](docs/install-bundle.md) before deploying an upgrade.
 
-```sh
-infinity modules check
-infinity doctor
-infinity kb validate
-python -m unittest discover -s modules/core/tools/infinity/tests
-```
+## License
 
-After changing module skills or agents, run `infinity modules link` and reopen the coding session. See [the V2 milestones](DocV2.md#5-milestones) for the development plan.
-
-## Build a bundle
-
-Run `infinity bundle` from the workspace. It builds the plugin, then writes the JAR, matching pack ZIP, and `SHA256SUMS` to `build/bundle/`. Use `--jar <path>` to assemble an already built Gradle JAR. `bundle.json` lists the included content and the pinned BetterModel version.
+Project code and original assets are available under the [MIT license](LICENSE). Third-party components retain their own licenses. See [third-party notices](THIRD_PARTY_NOTICES.md).
