@@ -6,6 +6,7 @@ It goes next to mcflow unless --to says otherwise.
 """
 import argparse
 import os
+import shlex
 import shutil
 import sys
 from pathlib import Path
@@ -17,12 +18,17 @@ MARK = "infinity launcher, written by install.py"
 
 
 def launchers(here: Path, python: Path) -> dict[str, str]:
+    tools_dir = shlex.quote(here.as_posix())
+    executable = shlex.quote(python.as_posix())
     files = {"infinity": f'#!/bin/sh\n# {MARK}\n'
-                         f'export PYTHONPATH="{here.as_posix()}${{PYTHONPATH:+{os.pathsep}$PYTHONPATH}}"\n'
-                         f'exec "{python.as_posix()}" -m infinity "$@"\n'}
+                         f'export PYTHONPATH={tools_dir}"${{PYTHONPATH:+{os.pathsep}$PYTHONPATH}}"\n'
+                         f'exec {executable} -m infinity "$@"\n'}
     if os.name == "nt":
-        files["infinity.cmd"] = (f'@echo off\r\nrem {MARK}\r\nsetlocal\r\nset "PYTHONPATH={here};%PYTHONPATH%"\r\n'
-                                 f'"{python}" -m infinity %*\r\n')
+        tools_dir = str(here).replace("%", "%%")
+        executable = str(python).replace("%", "%%")
+        files["infinity.cmd"] = (f'@echo off\r\nrem {MARK}\r\nsetlocal DisableDelayedExpansion\r\n'
+                                 f'set "PYTHONPATH={tools_dir};%PYTHONPATH%"\r\n'
+                                 f'"{executable}" -m infinity %*\r\n')
     return files
 
 

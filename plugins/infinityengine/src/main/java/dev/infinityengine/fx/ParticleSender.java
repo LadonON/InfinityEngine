@@ -24,6 +24,7 @@ public final class ParticleSender implements ParticlePlayer.Emitter {
     }
 
     @Override
+    @SuppressWarnings("removal") // Paper 26.3's extra(double) delegates to speed(double).
     public void emit(ParticleCue cue, Location at) {
         List<Player> near = Packets.near(at, range);
         if (near.isEmpty()) {
@@ -39,7 +40,7 @@ public final class ParticleSender implements ParticlePlayer.Emitter {
                 .receivers(near)
                 .count(cue.count())
                 .offset(spread, spread, spread)
-                .speed(cue.speed())
+                .extra(cue.speed())
                 .data(cue.data())
                 .force(true)
                 .spawn();

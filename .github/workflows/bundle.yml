@@ -27,10 +27,8 @@ jobs:
       - name: Build the plugin and run Java tests
         working-directory: plugins/infinityengine
         run: bash gradlew --no-daemon --console=plain build
-      - name: Run installer and mobtool tests
+      - name: Run Infinity CLI and mobtool tests
         run: |
-          node --test scripts/setup.test.cjs
-          npm pack --dry-run
           python -m unittest discover -s modules/core/tools/infinity/tests
           PYTHONPATH=modules/mobs/tools/mobtool python -m unittest discover -s modules/mobs/tools/mobtool/tests
       - name: Assemble the plugin and resource pack
@@ -57,9 +55,44 @@ jobs:
             build/bundle/SHA256SUMS
           if-no-files-found: error
 
+  installer:
+    name: Setup wizard on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Test the setup script
+        run: python -m unittest discover -s scripts
+      - name: Install from a source tarball with npx
+        shell: bash
+        run: |
+          export INFINITY_PYTHON="$(python -c 'import sys; print(sys.executable)')"
+          smoke="$(mktemp -d)"
+          git archive --format=tar.gz --prefix=InfinityEngine/ -o "$smoke/infinityengine.tgz" HEAD
+          cd "$smoke"
+          archive="$(python -c 'from pathlib import Path; print(Path("infinityengine.tgz").resolve())')"
+          npx --yes --package="$archive" infinityengine-setup --name "Smoke Project" --target codex
+          cd "Smoke Project"
+          test ! -e .git
+          test -f .gitignore
+          test -f plugins/infinityengine/gradle/wrapper/gradle-wrapper.jar
+          test "$(cat .mcflow/infinity-target)" = codex
+          python -c 'import tomllib; assert tomllib.load(open("mcflow.toml", "rb"))["project"]["name"] == "Smoke Project"'
+          if [[ "$RUNNER_OS" == Windows ]]; then
+            .venv/Scripts/python.exe -c 'import PIL, numpy, mcflow'
+          else
+            .venv/bin/python -c 'import PIL, numpy, mcflow'
+          fi
+
   draft-release:
     if: github.event_name == 'push' && github.ref_type == 'tag'
-    needs: build
+    needs: [build, installer]
     runs-on: ubuntu-latest
     permissions:
       contents: write

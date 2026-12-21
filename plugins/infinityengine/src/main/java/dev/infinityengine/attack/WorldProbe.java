@@ -3,6 +3,7 @@ package dev.infinityengine.attack;
 import org.bukkit.Fluid;
 import org.bukkit.FluidCollisionMode;
 import org.bukkit.Location;
+import org.bukkit.NamespacedKey;
 import org.bukkit.World;
 import org.bukkit.block.Block;
 import org.bukkit.block.data.AnaloguePowerable;
@@ -43,7 +44,11 @@ public interface WorldProbe {
     /** Whether (x, y, z) is in water, waterlogged blocks included. */
     default boolean water(World world, double x, double y, double z) {
         Fluid fluid = world.getFluidData((int) Math.floor(x), (int) Math.floor(y), (int) Math.floor(z)).getFluidType();
-        return fluid == Fluid.WATER || fluid == Fluid.FLOWING_WATER;
+        if (fluid == Fluid.WATER) {
+            return true;
+        }
+        NamespacedKey key = fluid.getKey();
+        return key.getNamespace().equals(NamespacedKey.MINECRAFT) && key.getKey().equals("flowing_water");
     }
 
     /** Whether the block is powered by a neighbour, or is itself a lever, button or wire that is on. */

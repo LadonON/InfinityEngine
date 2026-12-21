@@ -7,9 +7,6 @@
   "bin": {
     "infinityengine-setup": "scripts/setup.cjs"
   },
-  "files": [
-    "scripts/setup.cjs"
-  ],
   "engines": {
     "node": ">=18"
   }

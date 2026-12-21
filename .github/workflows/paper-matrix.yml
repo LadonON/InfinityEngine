@@ -1,0 +1,52 @@
+name: Build Paper version matrix
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Paper ${{ matrix.paper }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {paper: "1.21.4", api: "1.21.4-R0.1-SNAPSHOT"}
+          - {paper: "1.21.5", api: "1.21.5-R0.1-SNAPSHOT"}
+          - {paper: "1.21.6", api: "1.21.6-R0.1-SNAPSHOT"}
+          - {paper: "1.21.7", api: "1.21.7-R0.1-SNAPSHOT"}
+          - {paper: "1.21.8", api: "1.21.8-R0.1-SNAPSHOT"}
+          - {paper: "1.21.9", api: "1.21.9-R0.1-SNAPSHOT"}
+          - {paper: "1.21.10", api: "1.21.10-R0.1-SNAPSHOT"}
+          - {paper: "1.21.11", api: "1.21.11-R0.1-SNAPSHOT"}
+          - {paper: "26.1.1", api: "26.1.1.build.29-alpha"}
+          - {paper: "26.1.2", api: "26.1.2.build.71-stable"}
+          - {paper: "26.2", api: "26.2.build.121-stable"}
+          - {paper: "26.3", api: "26.3.build.277-stable"}
+          - {paper: "26.4", api: "26.4.build.67-alpha"}
+          - {paper: "26.4.1", api: "26.4.1.build.79-alpha"}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: "25"
+      - name: Compile against Paper ${{ matrix.paper }}
+        working-directory: plugins/infinityengine
+        env:
+          PAPER_VERSION: ${{ matrix.paper }}
+          PAPER_API: ${{ matrix.api }}
+        run: bash gradlew --no-daemon --console=plain clean assemble "-PpaperVersion=$PAPER_VERSION" "-PpaperApi=$PAPER_API"
+      - name: Upload plugin JAR
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: infinityengine-paper-${{ matrix.paper }}
+          path: plugins/infinityengine/build/libs/*.jar
+          if-no-files-found: error

@@ -244,7 +244,7 @@ public final class Summons implements Listener, Summoner {
             }
             mob.eject();
             mark(mob);
-            mob.setPersistenceRequired(true); // or it vanishes with no player near
+            MobManager.preventDistanceDespawn(mob);
             mob.setCanPickupItems(false); // a player's dropped sword would vanish with it
             AttributeInstance reinforcements = mob.getAttribute(Attribute.SPAWN_REINFORCEMENTS);
             if (reinforcements != null) {

@@ -1,7 +1,7 @@
 name: infinityengine
 version: '${version}'
 main: dev.infinityengine.InfinityEngine
-api-version: '26.3'
+api-version: '${paperVersion}'
 description: Spawns, places and animates complex mobs, effects and props built from Blockbench files.
 depend: [BetterModel]
 commands:

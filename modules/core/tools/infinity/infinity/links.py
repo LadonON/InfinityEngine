@@ -2,7 +2,6 @@
 from __future__ import annotations
 
 import os
-import subprocess
 from pathlib import Path
 
 from . import InfinityError
@@ -84,10 +83,14 @@ def _make(link: Path, target: Path) -> None:
     if os.name != "nt":
         link.symlink_to(target, target_is_directory=True)
         return
-    # A junction needs no administrator rights or developer mode; a symbolic link does.
-    run = subprocess.run(["cmd", "/c", "mklink", "/J", str(link), str(target)], capture_output=True, text=True)
-    if run.returncode != 0:
-        raise InfinityError(f"couldn't link {link}: {(run.stderr or run.stdout).strip()}")
+    # A junction needs no administrator rights or developer mode. Use CPython's
+    # native helper so the workspace path never goes through cmd.exe.
+    from _winapi import CreateJunction
+
+    try:
+        CreateJunction(str(target), str(link))
+    except OSError as error:
+        raise InfinityError(f"couldn't link {link}: {error}") from error
 
 
 def link_all(root: Path, modules: list[Module]) -> list[str]:

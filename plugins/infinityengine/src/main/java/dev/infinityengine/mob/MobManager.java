@@ -6,6 +6,7 @@ import dev.infinityengine.define.Box;
 import dev.infinityengine.define.DefinitionRegistry;
 import dev.infinityengine.define.MobDefinition;
 import dev.infinityengine.engine.ModelEngine;
+import java.lang.reflect.Method;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
@@ -18,8 +19,8 @@ import java.util.Optional;
 import java.util.Set;
 import java.util.concurrent.ThreadLocalRandom;
 import java.util.logging.Logger;
-import org.bukkit.Bukkit;
 import net.kyori.adventure.util.TriState;
+import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.NamespacedKey;
 import org.bukkit.World;
@@ -44,6 +45,7 @@ import org.bukkit.plugin.Plugin;
 public final class MobManager implements Listener {
     /** The scale attribute's minimum: the base entity's size when the model's bones take the hits. */
     private static final double MIN_SCALE = 0.0625;
+    private static final Method PEACEFUL_DESPAWN = peacefulDespawnMethod();
 
     private final ModelEngine engine;
     private final DefinitionRegistry definitions;
@@ -153,14 +155,38 @@ public final class MobManager implements Listener {
      */
     private static final double WALK_PER_SPEED_SQUARED = 31.92;
 
+    private static Method peacefulDespawnMethod() {
+        try {
+            return Mob.class.getMethod("setDespawnInPeacefulOverride", TriState.class);
+        } catch (NoSuchMethodException ignored) {
+            return null;
+        }
+    }
+
+    @SuppressWarnings("deprecation") // On Paper 26.3 this delegates to setPersistenceRequired.
+    static void preventDistanceDespawn(Mob mob) {
+        mob.setRemoveWhenFarAway(false);
+    }
+
+    private static void preventPeacefulDespawn(Mob mob) {
+        if (PEACEFUL_DESPAWN == null) {
+            return;
+        }
+        try {
+            PEACEFUL_DESPAWN.invoke(mob, TriState.FALSE);
+        } catch (ReflectiveOperationException error) {
+            throw new IllegalStateException("Could not set the mob's Peaceful despawn override", error);
+        }
+    }
+
     /** Settings that don't survive a restart on their own, so they are applied on every load too. */
     private void prepare(Mob mob, MobDefinition definition, boolean noAi) {
         PersistentDataContainer data = mob.getPersistentDataContainer();
         mob.setPersistent(!data.has(summonedKey) && !data.has(spawnKey)); // saved with its chunk, unless something brings it back
         // Never despawned: without this a hostile mob with no player within 128 blocks is deleted at once,
         // so a boss vanished when its player teleported away or logged out (milestone 6 load test).
-        mob.setPersistenceRequired(true);
-        mob.setDespawnInPeacefulOverride(TriState.FALSE); // a husk is otherwise removed on Peaceful
+        preventDistanceDespawn(mob);
+        preventPeacefulDespawn(mob);
         mob.setSilent(true);
         mob.setCanPickupItems(false);
         mob.setAI(!noAi);

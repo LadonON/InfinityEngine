@@ -21,21 +21,23 @@ InfinityEngine includes Vaelen, Blightbone Hound, Cinderwake, and the Cinderwake
 
 ## Quick start
 
-Install Node.js 18+, Git, and Python 3.12+. Run this from the directory where you want the workspace.
+Install Node.js 18+ and Python 3.12+. Run this from the directory where you want your workspace.
 
 ```sh
-npx --yes github:LadonON/InfinityEngine
+npx --yes --package=https://codeload.github.com/LadonON/InfinityEngine/tar.gz/refs/heads/main infinityengine-setup
 ```
 
-The installer clones the project into `InfinityEngine`, creates a Python virtual environment, installs mcflow and the indexing tools, and configures Codex. Choose another coding tool or folder with the options below.
+The setup wizard asks for your project name and primary coding agent. It copies the workspace from the archive, installs mcflow and the indexing tools into a project-local Python environment, and shows the remaining steps. Git is optional for setup.
+
+For unattended setup, pass the project name, agent, and an optional destination.
 
 ```sh
-npx --yes github:LadonON/InfinityEngine --target claude --dir MyMinecraftProject
+npx --yes --package=https://codeload.github.com/LadonON/InfinityEngine/tar.gz/refs/heads/main infinityengine-setup --name "My Minecraft Project" --target claude --dir my-minecraft-project
 ```
 
-Targets are `codex` (default), `claude`, `other`, and `both`. An existing InfinityEngine workspace at the destination is reused. Other existing folders are left alone.
+Targets are `codex`, `claude`, `other` (CLI only), and `both`. The project name becomes the folder name unless you pass `--dir`. Run setup inside an existing InfinityEngine workspace to reuse it.
 
-Activate the environment before using the CLI.
+The wizard prints the commands for opening your workspace and checking your tools.
 
 ```sh
 cd InfinityEngine
@@ -52,6 +54,8 @@ For in-game testing, place your Paper 26.3 JAR in `server/` and run `infinity se
 ## Install on a server
 
 Download the JAR, matching pack ZIP, and `SHA256SUMS` from [Releases](https://github.com/LadonON/InfinityEngine/releases). Install them on Paper 26.3 with Java 25+ and BetterModel 3.8.0. The [bundle guide](docs/install-bundle.md) covers pack hosting, arena coordinates, upgrades, and rollback.
+
+The [Paper build matrix](https://github.com/LadonON/InfinityEngine/actions/workflows/paper-matrix.yml) compiles version-specific plugin JARs for Paper releases from 1.21.4 through 26.4.1. All builds use Java 25, which BetterModel 3.8.0 requires. The matching resource pack and release tests target Paper 26.3.
 
 ## Create a mob
 
